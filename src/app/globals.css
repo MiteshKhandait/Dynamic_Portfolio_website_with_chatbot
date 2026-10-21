@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Muted Clay + Dark Brown + Forest Green + White */
+  --background: #fbf9f6;
+  --foreground: #22150c;
+  --card-bg: #ffffff;
+  --card-border: rgba(58, 42, 33, 0.12);
+  --input-bg: #ffffff;
+  --input-border: #d6c7bc;
+  --text-primary: #22150c; /* Deep Dark Roasted Brown */
+  --text-secondary: #3e2d23; /* Warm Dark Coffee */
+  --text-muted: #685346; /* Rich Umber / Clay Brown */
+  --neon-glow: rgba(27, 67, 50, 0.45);
+  --accent-forest: #1b4332; /* Deep Forest Green */
+  --accent-clay: #bf6a4b; /* Muted Terracotta Clay */
+}
+
+.dark,
+[data-theme='dark'] {
+  --background: #18120e; /* Deep Dark Espresso Brown */
+  --foreground: #fdfbf7; /* Crisp Warm White */
+  --card-bg: #231a14; /* Roasted Cocoa Card */
+  --card-border: rgba(235, 220, 205, 0.12);
+  --input-bg: #1c1510;
+  --input-border: rgba(235, 220, 205, 0.18);
+  --text-primary: #ffffff;
+  --text-secondary: #e5ddd4; /* Warm Milk White */
+  --text-muted: #b5a89c; /* Warm Sand Clay */
+  --neon-glow: rgba(82, 183, 136, 0.55);
+  --accent-forest: #52b788; /* Luminous Forest Green */
+  --accent-clay: #d9886c; /* Luminous Muted Clay */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
-body {
-  background: var(--background);
+html, body {
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(104, 83, 70, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(104, 83, 70, 0.6);
+}
+
+/* Selection Color */
+::selection {
+  background: rgba(191, 106, 75, 0.3);
+  color: inherit;
+}
+
+/* Interactive Neon Hover Glow for Buttons & Links (Forest Green & Muted Clay) */
+.neon-button {
+  transition: box-shadow 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+}
+
+.neon-button:hover {
+  box-shadow: 0 0 16px rgba(27, 67, 50, 0.35), 0 0 30px rgba(191, 106, 75, 0.25);
+}
+
+.dark .neon-button:hover {
+  box-shadow: 0 0 20px rgba(82, 183, 136, 0.5), 0 0 36px rgba(217, 136, 108, 0.3);
+}
+
+/* Card Surfaces */
+.portfolio-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.portfolio-card:hover {
+  border-color: rgba(191, 106, 75, 0.45);
+  box-shadow: 0 10px 30px rgba(34, 21, 12, 0.08);
+}
+
+.dark .portfolio-card:hover {
+  border-color: rgba(82, 183, 136, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
-import { Mail, Copy, Check, Send, MessageSquare } from 'lucide-react';
+import { Mail, Phone, MapPin, Copy, Check, Send, MessageSquare } from 'lucide-react';
 import GlowText from '../GlowText';
 
 export default function ContactSection() {
@@ -12,10 +12,10 @@ export default function ContactSection() {
   const [sent, setSent] = useState(false);
 
   const quickTopics = [
-    '🤝 Full-Time AI/ML Role',
-    '⚡ Inference Optimization',
-    '🧠 Multi-Agent LLM Project',
-    '☕ Virtual Tech Coffee',
+    '🤝 Full-Time Data Science / AI Role',
+    '🧠 Agentic LLM Document AI Project',
+    '⚡ Data Pipeline & Deduplication',
+    '☕ Virtual Tech Coffee / Chat',
   ];
 
   const handleCopyEmail = () => {
@@ -59,14 +59,14 @@ export default function ContactSection() {
         </h2>
 
         <p className="max-w-xl text-sm sm:text-base text-[#4a382c] dark:text-[#d6c8bd] mb-8 font-medium">
-          Currently open to Senior/Lead Machine Learning and AI Engineering roles,
-          collaborations, and cutting-edge research opportunities.
+          Currently open to full-time Data Science, Machine Learning, and AI Engineering roles,
+          collaborations, and cutting-edge data initiatives.
         </p>
 
         {/* Main Contact Card */}
         <div className="portfolio-card w-full max-w-2xl p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#231a14] border border-[#e2d5cb] dark:border-[#3d2b20] shadow-lg text-left mb-12">
-          {/* Email Copy Bar */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbf9f6] dark:bg-[#18120e] border border-[#e2d5cb] dark:border-[#3d2b20] mb-6">
+          {/* Email & Contact Metadata Bar */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#fbf9f6] dark:bg-[#18120e] border border-[#e2d5cb] dark:border-[#3d2b20] mb-6">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-[#f7eee8] dark:bg-[#bf6a4b]/20 text-[#1b4332] dark:text-[#52b788]">
                 <Mail className="w-5 h-5" />
@@ -78,6 +78,16 @@ export default function ContactSection() {
                 <span className="text-sm sm:text-base font-mono font-bold text-[#22150c] dark:text-[#fdfbf7]">
                   {PERSONAL_INFO.email}
                 </span>
+                <div className="flex items-center gap-3 mt-1 text-xs font-mono text-[#685346] dark:text-[#b5a89c]">
+                  <span className="flex items-center gap-1">
+                    <Phone className="w-3 h-3 text-[#1b4332] dark:text-[#52b788]" />
+                    {PERSONAL_INFO.phone}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <MapPin className="w-3 h-3 text-[#bf6a4b]" />
+                    {PERSONAL_INFO.location}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -132,7 +142,7 @@ export default function ContactSection() {
                 type="text"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                placeholder="e.g. AI Engineering Collaboration"
+                placeholder="e.g. Data Scientist / AI Role at [Company]"
                 className="w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border border-[#d6c7bc] dark:border-[#3d2b20] text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#7d695b] focus:outline-none focus:border-[#1b4332] dark:focus:border-[#52b788] focus:bg-white transition-colors font-sans font-medium"
               />
             </div>
@@ -145,7 +155,7 @@ export default function ContactSection() {
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Describe your project, team, or challenge..."
+                placeholder="Describe your team, role, or data challenge..."
                 required
                 className="w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border border-[#d6c7bc] dark:border-[#3d2b20] text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#7d695b] focus:outline-none focus:border-[#1b4332] dark:focus:border-[#52b788] focus:bg-white transition-colors resize-none font-sans font-medium"
               />
@@ -174,7 +184,7 @@ export default function ContactSection() {
         {/* Footer Credit & Copyright */}
         <div className="flex flex-col items-center gap-3 text-xs font-mono text-[#685346] dark:text-[#b5a89c] font-semibold">
           <p className="opacity-90">
-            © 2026 {PERSONAL_INFO.name}. Architected with Next.js, Fluid Dynamics & Precision MLOps.
+            © 2026 {PERSONAL_INFO.name}. Architected with Next.js, Fluid Dynamics & Precision Data Science.
           </p>
         </div>
       </div>

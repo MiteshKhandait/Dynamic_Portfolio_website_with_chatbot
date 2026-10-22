@@ -30,7 +30,7 @@ export default function ExperienceSection() {
         </h2>
 
         <p className="max-w-xl text-center text-sm sm:text-base text-[#4a382c] dark:text-[#d6c8bd] mb-12 font-medium">
-          Demonstrated history of deploying resilient machine learning infrastructure and scaling AI teams.
+          Hands-on experience in public-sector data transformation, enterprise de-duplication pipelines, and applied AI systems.
         </p>
 
         {/* Timeline Stack */}

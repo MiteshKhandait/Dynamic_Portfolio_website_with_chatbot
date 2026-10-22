@@ -1,207 +1,208 @@
 import { TechSkill, Project, ExperienceItem } from '@/types/portfolio';
 
 export const PERSONAL_INFO = {
-  name: "Alex Vance",
-  shortName: "AV",
-  title: "AI Engineer & Data Scientist",
-  tagline: "Engineering production-grade intelligent systems and high-throughput ML pipelines from mathematical foundations.",
-  email: "alex.vance.ai@gmail.com",
-  location: "San Francisco, CA / Remote",
-  status: "Available for Senior AI & ML Roles",
+  name: "Mitesh Khandait",
+  shortName: "MK",
+  title: "Data Scientist & AI / ML Engineer",
+  tagline: "Analytical Computer Science graduate specializing in agentic LLM systems, scalable data deduplication pipelines, and predictive machine learning models.",
+  summary: "Analytical CS graduate skilled in Python, SQL, data structures, and statistics, turning raw data into actionable insights via Pandas/NumPy EDA, scikit-learn modeling, and Seaborn/Matplotlib visualizations. Hands-on with supervised and unsupervised learning, feature engineering, and cross-validation, with clean, reproducible Git workflows and strong communication for stakeholder-facing impact.",
+  email: "miteshkhandait1601@gmail.com",
+  phone: "+91-9867435559",
+  location: "Pune, MH, India",
+  status: "Data Science Intern @ MITRA (State Data Authority)",
+  education: {
+    institution: "Sinhgad Academy of Engineering",
+    degree: "B.E. Computer Science",
+    period: "August 2019 — July 2023",
+    score: "CGPA: 8.72 / 10.0",
+    location: "Pune, MH"
+  },
+  certifications: [
+    "IBM Data Science Professional Certificate (In Progress)",
+    "Python Data Science: Regression and Forecasting",
+    "Data Structures and Algorithms in Python"
+  ],
   socials: {
-    github: "https://github.com",
+    github: "https://github.com/MiteshK",
     linkedin: "https://linkedin.com",
     kaggle: "https://kaggle.com",
     huggingface: "https://huggingface.co",
     x: "https://x.com",
   },
   stats: [
-    { label: "Production Models", value: "18+" },
-    { label: "Vector Search P99", value: "<15ms" },
-    { label: "Data Pipeline Scale", value: "25TB+" },
-    { label: "Inference Latency Cut", value: "65%" },
+    { label: "Records Deduplicated", value: "319K+" },
+    { label: "B.E. Degree CGPA", value: "8.72 / 10" },
+    { label: "Agentic Backbone", value: "Qwen3 8B" },
+    { label: "Clean Master Dataset", value: "318,777" },
   ]
 };
 
 // 36 Skills structured in 4 Stepped Amphitheater Tiers (12, 10, 8, 6)
 export const TECH_SKILLS: TechSkill[] = [
-  // --- TIER 1: Foundations & Core Languages (12 items) ---
-  { id: 'python', name: 'Python', category: 'languages', tier: 1, level: 'Expert', description: 'Metaprogramming, AsyncIO, PyTorch, C-Extensions, Cython' },
-  { id: 'cpp', name: 'C++', category: 'languages', tier: 1, level: 'Advanced', description: 'CUDA kernel writing, high-perf inference, memory profiling' },
-  { id: 'typescript', name: 'TypeScript', category: 'languages', tier: 1, level: 'Advanced', description: 'Type-safe AI dashboards, streaming web clients, Next.js' },
-  { id: 'sql', name: 'SQL', category: 'data-eng', tier: 1, level: 'Expert', description: 'Window functions, CTEs, query plan optimization, indexing' },
-  { id: 'bash', name: 'Bash', category: 'mlops-cloud', tier: 1, level: 'Advanced', description: 'Cluster automation, headless server scripting, CI/CD' },
-  { id: 'r', name: 'R', category: 'languages', tier: 1, level: 'Proficient', description: 'Statistical testing, bayesian estimation, survival analysis' },
-  { id: 'react', name: 'React', category: 'languages', tier: 1, level: 'Advanced', description: 'Interactive AI model visualizers, streaming UI' },
-  { id: 'nextjs', name: 'Next.js', category: 'languages', tier: 1, level: 'Advanced', description: 'Full-stack AI apps, Edge functions, SSR' },
-  { id: 'fastapi', name: 'FastAPI', category: 'mlops-cloud', tier: 1, level: 'Expert', description: 'High-throughput async model serving, WebSockets, OpenAPI' },
-  { id: 'nodejs', name: 'Node.js', category: 'languages', tier: 1, level: 'Advanced', description: 'Server-sent events, streaming audio/text LLM proxies' },
-  { id: 'git', name: 'Git', category: 'mlops-cloud', tier: 1, level: 'Expert', description: 'Version control, atomic commits, submodule management' },
-  { id: 'linux', name: 'Linux', category: 'mlops-cloud', tier: 1, level: 'Expert', description: 'Kernel tuning, systemd, GPU driver & NVIDIA container toolkit' },
+  // --- TIER 1: Foundations, Core Languages & Essential Data Tools (12 items) ---
+  { id: 'python', name: 'Python', category: 'languages', tier: 1, level: 'Expert', description: 'Pandas, NumPy, Scikit-Learn, Pydantic, FastAPI, Ollama, Scripting' },
+  { id: 'sql', name: 'SQL', category: 'data-eng', tier: 1, level: 'Expert', description: 'Complex queries, Joins, Aggregations, Schema design, Data manipulation' },
+  { id: 'java', name: 'JAVA', category: 'languages', tier: 1, level: 'Advanced', description: 'Core OOP, Data structures, Algorithm implementation, Memory models' },
+  { id: 'pandas', name: 'Pandas', category: 'data-eng', tier: 1, level: 'Expert', description: 'EDA, Data deduplication, Schema normalization, Dataframe wrangling' },
+  { id: 'numpy', name: 'NumPy', category: 'data-eng', tier: 1, level: 'Expert', description: 'Vectorized computing, Array manipulation, Numeric filtering & metrics' },
+  { id: 'git', name: 'Git', category: 'mlops-cloud', tier: 1, level: 'Expert', description: 'Version control, Atomic commits, Branching workflows, GitHub collaboration' },
+  { id: 'vscode', name: 'VS Code', category: 'mlops-cloud', tier: 1, level: 'Expert', description: 'Primary IDE, Virtual environment configuration, Python debugging' },
+  { id: 'linux', name: 'Linux / Ubuntu', category: 'mlops-cloud', tier: 1, level: 'Advanced', description: 'Ubuntu VM, Shell scripting, Headless environments, Package management' },
+  { id: 'fastapi', name: 'FastAPI', category: 'mlops-cloud', tier: 1, level: 'Advanced', description: 'RESTful API architectures, Data platform connectors, Endpoint design' },
+  { id: 'pydantic', name: 'Pydantic', category: 'data-eng', tier: 1, level: 'Expert', description: 'Data schema validation, AgentState structuring, Output deterministic parsing' },
+  { id: 'jupyter', name: 'Jupyter', category: 'data-eng', tier: 1, level: 'Expert', description: 'Exploratory data analysis, Model experimentation, Visual diagnostics' },
+  { id: 'colab', name: 'Google Colab', category: 'mlops-cloud', tier: 1, level: 'Advanced', description: 'Cloud GPU model prototyping, Rapid notebook experimentation' },
 
-  // --- TIER 2: Machine Learning & Deep Learning (10 items) ---
-  { id: 'pytorch', name: 'PyTorch', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Custom autograd, distributed training (DDP/FSDP), torch.compile' },
-  { id: 'tensorflow', name: 'TensorFlow', category: 'ml-dl', tier: 2, level: 'Advanced', description: 'Production TFX pipelines, TF Serving, SavedModel export' },
-  { id: 'scikitlearn', name: 'Scikit-Learn', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Ensemble methods, custom pipeline transformers, hyperopt' },
-  { id: 'opencv', name: 'OpenCV', category: 'ml-dl', tier: 2, level: 'Advanced', description: 'Image filtering, morphological ops, edge detection, video streams' },
-  { id: 'huggingface', name: 'HuggingFace', category: 'genai-llm', tier: 2, level: 'Expert', description: 'PEFT, LoRA, QLoRA, Accelerate, Datasets, Tokenizers' },
-  { id: 'xgboost', name: 'XGBoost', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Gradient boosting, tree pruning, early stopping, SHAP analysis' },
-  { id: 'numpy', name: 'NumPy', category: 'data-eng', tier: 2, level: 'Expert', description: 'Vectorized linear algebra, tensor broadcasting, einsum' },
-  { id: 'pandas', name: 'Pandas', category: 'data-eng', tier: 2, level: 'Expert', description: 'Exploratory data analysis, multi-index aggregation, parquet IO' },
-  { id: 'polars', name: 'Polars', category: 'data-eng', tier: 2, level: 'Advanced', description: 'Rust-powered multithreaded fast DataFrame query execution' },
-  { id: 'jax', name: 'JAX', category: 'ml-dl', tier: 2, level: 'Proficient', description: 'Functional transformations, vmap, pmap, TPU acceleration' },
+  // --- TIER 2: Machine Learning, Modeling & Evaluation (10 items) ---
+  { id: 'scikitlearn', name: 'Scikit-Learn', category: 'ml-dl', tier: 2, level: 'Expert', description: 'RandomForestClassifier, Hyperparameter tuning, Cross-validation pipelines' },
+  { id: 'randomforest', name: 'Random Forest', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Ensemble decision trees, Gini impurity, Feature importance analysis' },
+  { id: 'supervised', name: 'Supervised ML', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Classification, Regression, Churn prediction, Cross-validation' },
+  { id: 'unsupervised', name: 'Unsupervised ML', category: 'ml-dl', tier: 2, level: 'Advanced', description: 'Clustering, Customer segmentation, Pattern anomaly detection' },
+  { id: 'feature-eng', name: 'Feature Eng.', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Encoding, Scaling, Target leakage avoidance, Behavioral indicators' },
+  { id: 'crossval', name: 'Cross-Validation', category: 'ml-dl', tier: 2, level: 'Expert', description: 'K-Fold stratified splits, Overfitting prevention, Model generalization' },
+  { id: 'seaborn', name: 'Seaborn', category: 'data-eng', tier: 2, level: 'Expert', description: 'Correlation matrices, Factor plots, Statistical relationship heatmaps' },
+  { id: 'matplotlib', name: 'Matplotlib', category: 'data-eng', tier: 2, level: 'Expert', description: 'Custom visualization pipelines, ROC curves, Multi-plot diagnostics' },
+  { id: 'eda', name: 'EDA & Stats', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Distribution analysis, Outlier detection, Statistical significance testing' },
+  { id: 'dataquality', name: 'Data Quality', category: 'data-eng', tier: 2, level: 'Expert', description: 'YAML-driven validation rules, Sequential pattern removal, Audit logging' },
 
-  // --- TIER 3: GenAI, LLMs & Vector Databases (8 items) ---
-  { id: 'langchain', name: 'LangChain', category: 'genai-llm', tier: 3, level: 'Expert', description: 'Stateful cognitive agents, tool dispatch, output parsers' },
-  { id: 'llamaindex', name: 'LlamaIndex', category: 'genai-llm', tier: 3, level: 'Expert', description: 'Advanced RAG pipelines, hierarchical chunking, hybrid retrieval' },
-  { id: 'vllm', name: 'vLLM', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'PagedAttention, continuous batching, tensor parallel serving' },
-  { id: 'vectordb', name: 'Vector DBs', category: 'genai-llm', tier: 3, level: 'Expert', description: 'HNSW indexing, cosine similarity search, Pinecone/Chroma/Milvus' },
-  { id: 'postgresql', name: 'PostgreSQL', category: 'data-eng', tier: 3, level: 'Expert', description: 'pgvector extension, spatial queries, partitioning, ACID stores' },
-  { id: 'mongodb', name: 'MongoDB', category: 'data-eng', tier: 3, level: 'Advanced', description: 'Document stores, aggregation pipelines, JSON schema validation' },
-  { id: 'redis', name: 'Redis', category: 'data-eng', tier: 3, level: 'Advanced', description: 'Semantic caching, session states, Pub/Sub pub-sub queuing' },
-  { id: 'docker', name: 'Docker', category: 'mlops-cloud', tier: 3, level: 'Expert', description: 'Multi-stage builds, NVIDIA runtime, isolated reproducibility' },
+  // --- TIER 3: Agentic GenAI, LLMs & Databases (8 items) ---
+  { id: 'ollama', name: 'Ollama', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Local LLM execution, Model orchestration, Low-latency inference' },
+  { id: 'qwen', name: 'Qwen3 8B', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Document extraction backbone, Reasoning loops, Natural language parsing' },
+  { id: 'agents', name: 'AI Agents', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Autonomous tool selection, Multi-step execution, Dynamic task routing' },
+  { id: 'toolcalling', name: 'Tool Calling', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Function calling orchestration, Structured schema dispatch, Error recovery' },
+  { id: 'docqa', name: 'Document Q&A', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Multi-format document parsing (PDF, DOCX, TXT), Segment indexing' },
+  { id: 'provenance', name: 'Evidence Citing', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Source verification, Page/paragraph mapping, Hallucination mitigation' },
+  { id: 'postgresql', name: 'PostgreSQL', category: 'data-eng', tier: 3, level: 'Advanced', description: 'Relational databases, Enterprise schema design, Structured storage' },
+  { id: 'mongodb', name: 'MongoDB', category: 'data-eng', tier: 3, level: 'Advanced', description: 'Document storage, Flexible BSON schemas, Aggregation pipelines' },
 
-  // --- TIER 4: MLOps, Orchestration & Cloud (6 items) ---
-  { id: 'aws', name: 'AWS Cloud', category: 'mlops-cloud', tier: 4, level: 'Advanced', description: 'SageMaker, ECS, S3, Lambda, EC2 GPU clusters (G5/P4d)' },
-  { id: 'gcp', name: 'Google Cloud', category: 'mlops-cloud', tier: 4, level: 'Advanced', description: 'Vertex AI, BigQuery, Google Cloud Storage, Dataproc' },
-  { id: 'mlflow', name: 'MLflow', category: 'mlops-cloud', tier: 4, level: 'Expert', description: 'Experiment tracking, model registry, artifact storage' },
-  { id: 'kubernetes', name: 'Kubernetes', category: 'mlops-cloud', tier: 4, level: 'Advanced', description: 'KServe, Ray on K8s, autoscaling GPU nodes, Helm charts' },
-  { id: 'ray', name: 'Ray Core', category: 'mlops-cloud', tier: 4, level: 'Advanced', description: 'Distributed compute, Ray Tune hyperparameter sweeps, Ray Serve' },
-  { id: 'triton', name: 'Triton Server', category: 'mlops-cloud', tier: 4, level: 'Advanced', description: 'Multi-model concurrent execution, dynamic batching, ONNX Runtime' },
+  // --- TIER 4: Data Governance, Architecture & Deduplication (6 items) ---
+  { id: 'dedup', name: 'Data Dedup', category: 'data-eng', tier: 4, level: 'Expert', description: 'Weighted scoring matching across 6 enterprise fields on 319K+ records' },
+  { id: 'kanonymity', name: 'k-Anonymity', category: 'data-eng', tier: 4, level: 'Advanced', description: 'Privacy-preserving data sharing, Pseudonymization, De-identification' },
+  { id: 'governance', name: 'Data Governance', category: 'data-eng', tier: 4, level: 'Advanced', description: 'State Data Authority standards, Metadata cataloging, Interoperability' },
+  { id: 'apis', name: 'API Architecture', category: 'mlops-cloud', tier: 4, level: 'Advanced', description: 'Data flow connectors, Ingestion pipelines, Structured data access' },
+  { id: 'vm', name: 'Ubuntu VM', category: 'mlops-cloud', tier: 4, level: 'Advanced', description: 'Isolated execution environments, Reproducible computational pipelines' },
+  { id: 'docker', name: 'Docker', category: 'mlops-cloud', tier: 4, level: 'Proficient', description: 'Containerized data pipelines, Reproducible runtime environments' },
 ];
 
 export const PROJECTS: Project[] = [
   {
-    id: 'neuro-rag',
-    title: 'NeuroCognitive Multi-Agent RAG',
-    category: 'Generative AI & LLMs',
-    tagline: 'Autonomous agentic system with graph memory, dynamic tool routing, and real-time hallucination prevention.',
-    description: 'Designed and deployed an enterprise-grade agentic knowledge retrieval platform that parses unstructured multimodal technical documents, maps semantic relationships via Neo4j graphs, and leverages hybrid dense-sparse vector ranking.',
+    id: 'ai-data-intelligence',
+    title: 'AI-Powered Data Intelligence System',
+    category: 'Agentic GenAI & LLMs',
+    tagline: 'Autonomous agentic document-processing system utilizing Qwen3 8B, Ollama, and multi-step tool-calling orchestration.',
+    description: 'Engineered an autonomous agentic LLM document-processing platform in Python and Ollama with local Qwen3 8B. Enables dynamic tool selection for structured information extraction, document summarization, and interactive Q&A across PDF, DOCX, and TXT files with deterministic validation and strict evidence verification.',
     architectureDetails: [
-      'Built with Llama 3 70B & Mistral fine-tuned using LoRA on specialized domain corpora',
-      'Implemented Hierarchical Navigable Small World (HNSW) graph retrieval with pgvector & Pinecone',
-      'Asynchronous parallel tool execution engine reducing end-to-end question answering latency to 420ms',
-      'Automated semantic evaluation pipeline calculating faithfulness, answer relevancy, and context recall'
+      'Engineered an agentic LLM document-processing system using Python, Ollama, and Qwen3 8B for autonomous multi-tool selection across PDF, DOCX, and TXT files',
+      'Implemented an LLM tool-calling architecture with multi-step orchestration, allowing the agent to dynamically select and execute specialized analytical tools based on natural-language user queries',
+      'Built structured execution and validation layers using Pydantic and AgentState, tracking tool calls, results, iterations, execution status, and deterministic response formatting',
+      'Developed source-provenance and evidence verification, mapping generated answers back to verified document segments (PDF pages, DOCX paragraphs, TXT lines) to reduce unsupported outputs and improve traceability'
     ],
     metrics: [
-      { label: 'Retrieval Recall@5', value: '96.8%' },
-      { label: 'P95 Latency', value: '420ms' },
-      { label: 'Token Cost Reduction', value: '54%' }
+      { label: 'Model Backbone', value: 'Qwen3 8B' },
+      { label: 'Inference Engine', value: 'Ollama' },
+      { label: 'File Formats', value: 'PDF / DOCX / TXT' }
     ],
-    techStack: ['PyTorch', 'LangChain', 'LlamaIndex', 'vLLM', 'PostgreSQL', 'Docker', 'FastAPI'],
+    techStack: ['Python', 'AI Agents', 'LLM', 'Qwen3 8B', 'Ollama', 'Pydantic', 'AgentState', 'FastAPI'],
     demoUrl: '#',
-    githubUrl: 'https://github.com',
-    paperUrl: '#',
-    badge: 'Featured Project'
+    githubUrl: 'https://github.com/MiteshK',
+    badge: 'In Progress // Featured AI'
   },
   {
-    id: 'omnivision-edge',
-    title: 'OmniVision: Sub-Millisecond Industrial Edge CV',
-    category: 'Computer Vision & Edge ML',
-    tagline: 'Real-time micro-defect detection system processing high-speed manufacturing conveyor video at 120 FPS.',
-    description: 'Developed an edge-deployed computer vision pipeline using a customized YOLOv9 architecture with knowledge distillation and TensorRT INT8 quantization, detecting microscopic defects on silicon wafers in real time.',
+    id: 'udyam-deduplication',
+    title: 'Enterprise De-duplication Pipeline for Udyam Registrations',
+    category: 'Enterprise Data Engineering',
+    tagline: 'End-to-end data pipeline consolidating and deduplicating 319K+ multi-year Udyam business enterprise records.',
+    description: 'Built a production-grade data deduplication and schema consolidation pipeline at MITRA (Maharashtra Institution for Transformation) under the State Data Authority (SDA) to process 319K+ multi-year Udyam business registration records, with automated corrupted record detection, weighted duplicate scoring, and audit survivorship workflows.',
     architectureDetails: [
-      'Custom anchor-free backbone with spatial attention module targeting sub-millimeter scratches',
-      'INT8 Post-Training Quantization (PTQ) with calibrated histogram, maintaining 99.2% of FP32 mAP',
-      'Zero-copy memory streaming over PCIe utilizing NVIDIA DeepStream SDK and GStreamer pipelines',
-      'Zero false negatives achieved across a 48-hour continuous manufacturing stress test'
+      'Built an end-to-end data deduplication pipeline to consolidate and process 319K+ multi-year Udyam business records, including data ingestion, schema standardization, preprocessing, and invalid record detection',
+      'Developed a YAML-driven data quality framework to identify and remove corrupted and sequential-pattern records, reducing the dataset from 319,117 to 318,777 valid records',
+      'Designed a Udyam number-based duplicate detection and weighted scoring system, comparing enterprise name, owner name, mobile number, email ID, investment, and turnover to identify duplicate and updated business records',
+      'Implemented rule-based record survivorship and audit workflows, retaining the latest valid business record while generating separate datasets for the deduplicated master, removed duplicate records with decision reasons, and low-confidence records representing different economic activities'
     ],
     metrics: [
-      { label: 'Inference Throughput', value: '120 FPS' },
-      { label: 'mAP@0.5', value: '94.6%' },
-      { label: 'Edge Power Draw', value: '<25 Watts' }
+      { label: 'Ingested Records', value: '319,117' },
+      { label: 'Clean Master Dataset', value: '318,777' },
+      { label: 'Scoring Comparison', value: '6 Key Fields' }
     ],
-    techStack: ['PyTorch', 'OpenCV', 'TensorRT', 'CUDA', 'C++', 'FastAPI', 'Docker'],
+    techStack: ['Python', 'Pandas', 'NumPy', 'YAML', 'VS Code', 'GitHub', 'Data Quality'],
     demoUrl: '#',
-    githubUrl: 'https://github.com',
-    badge: 'Edge Deployed'
+    githubUrl: 'https://github.com/MiteshK',
+    badge: 'Government Scale Pipeline'
   },
   {
-    id: 'deepflow-forecasting',
-    title: 'DeepFlow: High-Frequency Volatility Forecaster',
-    category: 'Data Science & Time Series',
-    tagline: 'Transformer-based multi-horizon probabilistic forecasting engine evaluated on 50M+ financial order book events.',
-    description: 'Architected an end-to-end quantitative ML pipeline that digests asynchronous tick-level L2 market data, computes rolling order flow toxicity metrics, and predicts near-term volatility spikes with uncertainty bounds.',
+    id: 'customer-churn-predictor',
+    title: 'Customer Churn Predictor & Retention Engine',
+    category: 'Predictive Machine Learning',
+    tagline: 'Supervised machine learning classification pipeline forecasting customer churn with hyperparameter-tuned Random Forest.',
+    description: 'Developed an end-to-end predictive machine learning solution using historical customer data to help businesses proactively identify and retain at-risk customers, analyzing behavioral and service-related drivers to inform targeted commercial retention strategies.',
     architectureDetails: [
-      'Temporal Fusion Transformer (TFT) with self-attention to isolate market regime transitions',
-      'High-throughput feature engineering engine written in Polars and Rust processing 100k events/sec',
-      'Quantile regression loss function producing calibrated 10th, 50th, and 90th percentile predictions',
-      'Backtested with historical out-of-sample data, yielding a Sharpe ratio enhancement of +1.84'
+      'Conducted comprehensive Exploratory Data Analysis (EDA) on customer behavioral and service-related features, uncovering critical churn risk patterns',
+      'Engineered behavioral features including contract type, payment method, internet service, and customer support usage, applying scaling and categorical encoding',
+      'Implemented and hyperparameter-tuned a RandomForestClassifier with cross-validation to maximize decision boundary generalization and prevent overfitting',
+      'Evaluated model performance using Accuracy, Precision, Recall, and F1-score, delivering actionable feature importance insights to support targeted customer retention interventions'
     ],
     metrics: [
-      { label: 'Ticks Processed', value: '50M+' },
-      { label: 'Sharpe Ratio Delta', value: '+1.84' },
-      { label: 'Feature Pipeline Speed', value: '100k evt/s' }
+      { label: 'Algorithm', value: 'RandomForest' },
+      { label: 'Evaluation Metrics', value: 'Precision / Recall / F1' },
+      { label: 'Driver Analysis', value: 'Contract & Usage' }
     ],
-    techStack: ['Python', 'PyTorch', 'Polars', 'XGBoost', 'Ray', 'PostgreSQL', 'Docker'],
+    techStack: ['Python', 'NumPy', 'Pandas', 'Scikit-Learn', 'Seaborn', 'Matplotlib'],
     demoUrl: '#',
-    githubUrl: 'https://github.com',
-    badge: 'High Throughput'
+    githubUrl: 'https://github.com/MiteshK',
+    badge: 'Supervised ML Model'
   },
   {
-    id: 'medvqa-multimodal',
-    title: 'MedVQA: Multimodal Clinical Intelligence',
-    category: 'Deep Learning & Medical AI',
-    tagline: 'Vision-Language foundation model fine-tuned for automated radiological scan synthesis and diagnostic reasoning.',
-    description: 'Fine-tuned an open-source vision-language model (LLaVA-Med) on de-identified MIMIC-CXR and CheXpert datasets to assist clinicians in rapidly cross-referencing patient radiology images with historical clinical notes.',
+    id: 'gov-data-architecture',
+    title: 'Government Data Platform & Privacy-Preserving Architecture',
+    category: 'Data Architecture & Governance',
+    tagline: 'Backend data flow and privacy-preserving data monetization research under the State Data Authority (SDA) at MITRA.',
+    description: 'Conducted technical research and architecture design under the State Data Authority (SDA) at MITRA. Focused on anonymization and pseudonymization techniques, connector architectures, schema standardization, and data monetization frameworks for public sector datasets.',
     architectureDetails: [
-      'Dual encoder architecture fusing ViT-H visual tokens with clinical text embeddings',
-      'Contrastive pre-training followed by supervised instruction tuning with QLoRA 4-bit precision',
-      'Clinician-aligned safety guardrails rejecting ambiguous queries and citing evidence coordinates',
-      'Validated through blind evaluation with 5 board-certified radiologists'
+      'Conducted extensive research on government data monetization and privacy-preserving data sharing, studying anonymization and pseudonymization techniques including k-anonymity',
+      'Explored practical mechanisms to transform raw administrative government datasets into secure, usable data products and services',
+      'Worked on backend and data architecture for a government data platform, designing the end-to-end flow from multiple data sources through connectors, APIs, schema standardization, data ingestion, storage, cataloging, and interoperability',
+      'Established structured schema cataloging to enable seamless, governed access across government departments'
     ],
     metrics: [
-      { label: 'BLEU-4 Score', value: '38.4' },
-      { label: 'Doctor Agreement', value: '91.2%' },
-      { label: 'Model Size', value: '7B (4-bit QLoRA)' }
+      { label: 'Privacy Framework', value: 'k-Anonymity' },
+      { label: 'Architecture Type', value: 'Data Platform' },
+      { label: 'Authority', value: 'MITRA (SDA)' }
     ],
-    techStack: ['PyTorch', 'HuggingFace', 'Transformers', 'vLLM', 'FastAPI', 'AWS'],
+    techStack: ['Python', 'SQL', 'Data Governance', 'k-Anonymity', 'PostgreSQL', 'FastAPI'],
     demoUrl: '#',
-    githubUrl: 'https://github.com',
-    badge: 'Research Project'
+    githubUrl: 'https://github.com/MiteshK',
+    badge: 'GovTech Architecture'
   }
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: 'exp-1',
-    role: 'Lead AI & Machine Learning Engineer',
-    company: 'Synthetix AI Systems',
-    period: '2024 — Present',
-    location: 'San Francisco, CA',
-    summary: 'Directing the architecture of multi-agent LLM systems and low-latency inference infrastructure serving 2M+ daily active API calls.',
+    id: 'exp-mitra',
+    role: 'Data Science Intern',
+    company: 'Maharashtra Institution for Transformation (MITRA)',
+    period: '2026 — Present',
+    location: 'Pune / Mumbai, MH',
+    summary: 'Working under the STATE DATA AUTHORITY (SDA) in MITRA on high-impact public sector data platforms, enterprise deduplication pipelines, and privacy-preserving data sharing architectures.',
     highlights: [
-      'Scaled vLLM cluster across 16 NVIDIA A100 GPUs, slashing P99 inference latency from 1.2s to 380ms.',
-      'Designed self-hosted RAG pipeline integrating pgvector and hybrid reranking for high-precision document synthesis.',
-      'Mentored 6 machine learning engineers and established MLOps standards for automated model validation.'
+      'Designed and developed an automated data cleaning and de-duplication pipeline for the Kolhapur Udyam enterprise dataset (319K+ records), involving datatype standardization, corrupted data removal, data quality checks, and multi-field duplicate identification using Enterprise Name, Owner Name, Mobile Number, and Email ID.',
+      'Conducted extensive research on government data monetization and privacy-preserving data sharing, studying anonymization and pseudonymization techniques including k-anonymity, and exploring how government datasets can be transformed into usable data products and services.',
+      'Worked on backend and data architecture for a government data platform, designing the flow from multiple data sources through connectors, APIs, schema standardization, data ingestion, storage, cataloging, and interoperability to enable structured access to government datasets.'
     ],
-    skills: ['PyTorch', 'vLLM', 'Ray', 'Kubernetes', 'FastAPI', 'LangChain']
+    skills: ['Python', 'Pandas', 'NumPy', 'SQL', 'Data Governance', 'k-Anonymity', 'Pipeline Architecture', 'Git']
   },
   {
-    id: 'exp-2',
-    role: 'Senior Data Scientist / ML Engineer',
-    company: 'Cognitive Data Labs',
-    period: '2022 — 2024',
-    location: 'Boston, MA',
-    summary: 'Engineered predictive modeling pipelines, feature stores, and computer vision defect classification systems for tier-1 industrial clients.',
+    id: 'exp-education',
+    role: 'B.E. in Computer Science (CGPA: 8.72 / 10.0)',
+    company: 'Sinhgad Academy of Engineering (SAOE)',
+    period: 'August 2019 — July 2023',
+    location: 'Pune, MH',
+    summary: 'Graduated with First Class with Distinction. Focused on data structures, algorithms, database management, statistical analysis, and software engineering foundations.',
     highlights: [
-      'Built automated anomaly detection service using XGBoost and autoencoders, preventing an estimated $1.4M in downtime.',
-      'Engineered streaming feature pipelines utilizing Polars and Redis handling 50k events/sec.',
-      'Authored 2 patent filings for edge model quantization and runtime distillation.'
+      'Achieved academic excellence with an overall CGPA of 8.72 / 10.0 in Computer Science Engineering.',
+      'Active member of ACES (Computer Department Student Council), organizing technical events, student meetings, leadership initiatives, and technical recruitment interviews.',
+      'Active member of NSS (National Service Scheme), organizing community welfare programs, public awareness meetings, and leadership drives.',
+      'Completed certifications in Python Data Science (Regression and Forecasting) and Data Structures & Algorithms in Python.'
     ],
-    skills: ['Python', 'XGBoost', 'TensorFlow', 'Polars', 'Docker', 'AWS']
-  },
-  {
-    id: 'exp-3',
-    role: 'Machine Learning Research Engineer',
-    company: 'Vector Research Institute',
-    period: '2020 — 2022',
-    location: 'Cambridge, MA',
-    summary: 'Conducted empirical research in self-supervised representation learning and multimodal vision-language models.',
-    highlights: [
-      'Trained contrastive visual representations on 20M+ unlabelled scientific images.',
-      'Published research findings at NeurIPS workshop and contributed to open-source PyTorch ecosystem.'
-    ],
-    skills: ['PyTorch', 'NumPy', 'OpenCV', 'Bash', 'Git', 'Linux']
+    skills: ['Python', 'JAVA', 'SQL', 'Data Structures', 'Algorithms', 'Statistics', 'Leadership']
   }
 ];

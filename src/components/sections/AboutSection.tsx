@@ -2,30 +2,31 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Brain, Cpu, Database, Network } from 'lucide-react';
+import { Brain, Database, Network, ShieldCheck, GraduationCap } from 'lucide-react';
 import GlowText from '../GlowText';
+import { PERSONAL_INFO } from '@/data/portfolioData';
 
 export default function AboutSection() {
   const pillars = [
     {
-      icon: Brain,
-      title: 'Algorithmic Rigor',
-      description: 'Grounded in statistical learning theory, optimization convexity, and empirical neural architecture design.',
-    },
-    {
       icon: Network,
-      title: 'Agentic GenAI & LLMs',
-      description: 'Designing self-correcting cognitive loops, hierarchical RAG graph retrieval, and tool execution engines.',
-    },
-    {
-      icon: Cpu,
-      title: 'High-Throughput MLOps',
-      description: 'Sub-millisecond inference pipelines optimized via TensorRT, vLLM continuous batching, and Triton server.',
+      title: 'Agentic LLM Systems',
+      description: 'Autonomous multi-tool orchestration using Python, Ollama, and Qwen3 8B with Pydantic validation and strict document evidence verification.',
     },
     {
       icon: Database,
-      title: 'Data-Centric AI',
-      description: 'Engineering resilient ingestion workflows with Polars, pgvector, and automated data quality validation.',
+      title: 'Large-Scale Data Engineering',
+      description: 'Consolidating, standardizing, and deduplicating 319K+ enterprise records with YAML-driven data quality frameworks and survivorship audit workflows.',
+    },
+    {
+      icon: Brain,
+      title: 'Predictive Machine Learning',
+      description: 'End-to-end classification modeling with Scikit-Learn and Random Forest, hyperparameter tuning, feature engineering, and stratified cross-validation.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Data Governance & Privacy',
+      description: 'Researching k-anonymity, pseudonymization, and public sector data platform architectures under the State Data Authority (SDA) at MITRA.',
     },
   ];
 
@@ -38,23 +39,29 @@ export default function AboutSection() {
         {/* Chapter Header */}
         <div className="mb-4 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d6c7bc] dark:border-[#3d2b20] bg-white/95 dark:bg-[#231a14]/90 backdrop-blur-md shadow-sm">
           <span className="text-[11px] font-mono tracking-widest text-[#1b4332] dark:text-[#52b788] font-bold">
-            02 // PHILOSOPHY & CAPABILITIES
+            02 // PHILOSOPHY & CORE DOMAINS
           </span>
         </div>
 
         {/* Title with word-by-word neon glow */}
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-6">
-          <GlowText text="Inside the Mind of an" />{' '}
+          <GlowText text="Inside the Mind of a" />{' '}
           <span className="bg-gradient-to-r from-[#1b4332] to-[#bf6a4b] dark:from-[#52b788] dark:to-[#d9886c] bg-clip-text text-transparent">
-            AI Engineer
+            Data Scientist
           </span>
         </h2>
 
         {/* High-Contrast Quote */}
-        <p className="max-w-3xl text-base sm:text-lg text-[#3e2d23] dark:text-[#e5ddd4] leading-relaxed mb-12 font-medium">
-          "I build systems that don't just mimic intelligence—they execute with predictability, low latency, and provable business impact.
-          The seam between deep learning theory and production distributed engineering is where real breakthroughs happen."
+        <p className="max-w-3xl text-base sm:text-lg text-[#3e2d23] dark:text-[#e5ddd4] leading-relaxed mb-8 font-medium">
+          "{PERSONAL_INFO.summary}"
         </p>
+
+        {/* Education & Academic Distinction Pill */}
+        <div className="mb-10 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-[#231a14] border border-[#d6c7bc] dark:border-[#3d2b20] shadow-sm text-xs font-mono">
+          <GraduationCap className="w-4 h-4 text-[#1b4332] dark:text-[#52b788]" />
+          <span className="font-bold text-[#22150c] dark:text-[#fdfbf7]">{PERSONAL_INFO.education.degree}</span>
+          <span className="text-[#685346] dark:text-[#b5a89c]">• {PERSONAL_INFO.education.institution} ({PERSONAL_INFO.education.score})</span>
+        </div>
 
         {/* 4 Pillars Grid - Solid White in Light Mode, Cocoa in Dark Mode */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full text-left">

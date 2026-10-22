@@ -42,7 +42,7 @@ export default function Navbar({ currentSection, onNavigate }: NavbarProps) {
             </span>
             <span className="text-[10px] uppercase font-mono tracking-widest text-[#bf6a4b] dark:text-[#d9886c] flex items-center gap-1 font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-[#1b4332] dark:bg-[#52b788] animate-pulse" />
-              AI Engineer
+              Data Scientist & AI
             </span>
           </div>
         </button>
@@ -81,11 +81,10 @@ export default function Navbar({ currentSection, onNavigate }: NavbarProps) {
 
           {/* Resume CTA */}
           <a
-            href="#resume"
-            onClick={(e) => {
-              e.preventDefault();
-              alert('Resume download triggered: Alex_Vance_AI_ML_Engineer.pdf');
-            }}
+            href="/Mitesh_Khandait_Resume.pdf"
+            download="Mitesh_Khandait_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="neon-button flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider bg-[#22150c] text-white dark:bg-white dark:text-[#18120e] hover:bg-[#1b4332] dark:hover:bg-[#e5ddd4] transition-colors shadow-sm cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />

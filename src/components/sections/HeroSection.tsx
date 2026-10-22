@@ -12,10 +12,10 @@ interface HeroSectionProps {
 
 export default function HeroSection({ onNavigate }: HeroSectionProps) {
   const promptPills = [
-    { label: '🚀 Explore Autonomous LLM Agents', targetIndex: 3 },
-    { label: '⚡ See 120 FPS Edge CV Pipeline', targetIndex: 3 },
-    { label: '📊 50M+ Event Time-Series Engine', targetIndex: 3 },
-    { label: '🛠️ Inspect Tiered Tech Stack', targetIndex: 2 },
+    { label: '🤖 Agentic LLM Document Intelligence (Qwen3 8B)', targetIndex: 3 },
+    { label: '⚡ 319K+ Udyam Enterprise Deduplication Pipeline', targetIndex: 3 },
+    { label: '📈 Customer Churn Prediction & Retention Model', targetIndex: 3 },
+    { label: '🛠️ Inspect 36-Skill Technical Stack', targetIndex: 2 },
   ];
 
   return (
@@ -33,7 +33,7 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
         <div className="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#dfbeae] dark:border-[#bf6a4b]/30 bg-[#f7eee8] dark:bg-[#bf6a4b]/15 backdrop-blur-xl shadow-sm">
           <Sparkles className="w-4 h-4 text-[#1b4332] dark:text-[#52b788] animate-pulse" />
           <span className="text-xs font-mono font-bold tracking-wide text-[#9e472a] dark:text-[#e29a80]">
-            {PERSONAL_INFO.title}
+            {PERSONAL_INFO.status}
           </span>
         </div>
 
@@ -41,15 +41,14 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.12] mb-6">
           <GlowText text="Engineering Rigorous" /> <br />
           <span className="bg-gradient-to-r from-[#1b4332] via-[#2d6a4f] to-[#bf6a4b] dark:from-[#52b788] dark:via-[#40916c] dark:to-[#d9886c] bg-clip-text text-transparent">
-            AI & Machine Learning
+            AI & Data Science
           </span>{' '}
           <GlowText text="Systems." />
         </h1>
 
         {/* Narrative Subtitle - High Contrast Dark Coffee in Light Mode */}
         <p className="max-w-2xl text-base sm:text-lg md:text-xl text-[#3e2d23] dark:text-[#e5ddd4] font-medium leading-relaxed mb-8">
-          Bridging statistical machine learning theory with production-grade distributed MLOps.
-          Specialized in LLM reasoning engines, real-time edge vision, and high-frequency data pipelines.
+          Analytical CS graduate turning complex data into actionable impact. Specializing in agentic LLM document processing, high-volume enterprise deduplication pipelines, and predictive machine learning architectures.
         </p>
 
         {/* Interactive Recruiter / Visitor Question Pills */}

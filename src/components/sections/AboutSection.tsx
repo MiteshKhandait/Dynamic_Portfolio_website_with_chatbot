@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Brain, Database, Network, ShieldCheck, GraduationCap } from 'lucide-react';
+import { Brain, Database, Network, ShieldCheck } from 'lucide-react';
 import GlowText from '../GlowText';
 import { PERSONAL_INFO } from '@/data/portfolioData';
 
@@ -51,17 +51,10 @@ export default function AboutSection() {
           </span>
         </h2>
 
-        {/* High-Contrast Quote */}
-        <p className="max-w-3xl text-base sm:text-lg text-[#3e2d23] dark:text-[#e5ddd4] leading-relaxed mb-8 font-medium">
-          "{PERSONAL_INFO.summary}"
+        {/* Thoughtful Statement on High-Stakes Data Science */}
+        <p className="max-w-3xl text-base sm:text-lg text-[#3e2d23] dark:text-[#e5ddd4] leading-relaxed mb-12 font-medium">
+          {PERSONAL_INFO.summary}
         </p>
-
-        {/* Education & Academic Distinction Pill */}
-        <div className="mb-10 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-[#231a14] border border-[#d6c7bc] dark:border-[#3d2b20] shadow-sm text-xs font-mono">
-          <GraduationCap className="w-4 h-4 text-[#1b4332] dark:text-[#52b788]" />
-          <span className="font-bold text-[#22150c] dark:text-[#fdfbf7]">{PERSONAL_INFO.education.degree}</span>
-          <span className="text-[#685346] dark:text-[#b5a89c]">• {PERSONAL_INFO.education.institution} ({PERSONAL_INFO.education.score})</span>
-        </div>
 
         {/* 4 Pillars Grid - Solid White in Light Mode, Cocoa in Dark Mode */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full text-left">

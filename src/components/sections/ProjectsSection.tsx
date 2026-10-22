@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { PROJECTS } from '@/data/portfolioData';
 import { Project } from '@/types/portfolio';
-import { ArrowUpRight, Sparkles, Eye } from 'lucide-react';
+import { Sparkles, Eye } from 'lucide-react';
 import { GithubIcon } from '../BrandIcons';
 import GlowText from '../GlowText';
 import ProjectModal from '../ProjectModal';
@@ -22,7 +22,7 @@ export default function ProjectsSection() {
         <div className="mb-4 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d6c7bc] dark:border-[#3d2b20] bg-white/95 dark:bg-[#231a14]/90 backdrop-blur-md shadow-sm">
           <Sparkles className="w-3.5 h-3.5 text-[#1b4332] dark:text-[#52b788]" />
           <span className="text-[11px] font-mono tracking-widest text-[#1b4332] dark:text-[#52b788] font-bold">
-            04 // SELECTED SYSTEMS & BENCHMARKS
+            03 // SELECTED SYSTEMS & BENCHMARKS
           </span>
         </div>
 
@@ -114,20 +114,10 @@ export default function ProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="GitHub Repository"
-                      className="neon-button p-2 rounded-xl text-[#22150c] dark:text-[#fdfbf7] hover:text-[#1b4332] dark:hover:text-[#52b788] bg-[#f7eee8] dark:bg-[#2b2019] hover:bg-[#edd8cc] dark:hover:bg-[#3d2b20] transition-colors"
+                      className="neon-button inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold text-[#22150c] dark:text-[#fdfbf7] hover:text-[#1b4332] dark:hover:text-[#52b788] bg-[#f7eee8] dark:bg-[#2b2019] hover:bg-[#edd8cc] dark:hover:bg-[#3d2b20] transition-colors shadow-sm"
                     >
-                      <GithubIcon className="w-4 h-4" />
-                    </a>
-                  )}
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Live Demo"
-                      className="neon-button p-2 rounded-xl text-[#22150c] dark:text-[#fdfbf7] hover:text-[#1b4332] dark:hover:text-[#52b788] bg-[#f7eee8] dark:bg-[#2b2019] hover:bg-[#edd8cc] dark:hover:bg-[#3d2b20] transition-colors"
-                    >
-                      <ArrowUpRight className="w-4 h-4" />
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>GITHUB</span>
                     </a>
                   )}
                 </div>

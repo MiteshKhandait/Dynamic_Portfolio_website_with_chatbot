@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Project } from '@/types/portfolio';
-import { X, ExternalLink, CheckCircle2, Cpu, BarChart3, Layers } from 'lucide-react';
+import { X, CheckCircle2, Cpu, BarChart3, Layers } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 
 interface ProjectModalProps {
@@ -138,21 +138,10 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="neon-button flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold text-[#22150c] dark:text-[#fdfbf7] border border-[#d6c7bc] dark:border-[#3d2b20] hover:border-[#1b4332] dark:hover:border-[#52b788] transition-colors bg-white dark:bg-[#231a14] shadow-sm"
+                className="neon-button flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-bold text-white bg-[#1b4332] hover:bg-[#143326] dark:bg-[#2e7d52] dark:hover:bg-[#236340] shadow-md transition-all"
               >
                 <GithubIcon className="w-4 h-4" />
-                <span>VIEW REPO</span>
-              </a>
-            )}
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="neon-button flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-mono font-bold text-white bg-[#1b4332] hover:bg-[#143326] dark:bg-[#2e7d52] dark:hover:bg-[#236340] shadow-md transition-all"
-              >
-                <span>LIVE DEMO</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <span>VIEW GITHUB REPOSITORY</span>
               </a>
             )}
           </div>

@@ -42,7 +42,7 @@ export default function Navbar({ currentSection, onNavigate }: NavbarProps) {
             </span>
             <span className="text-[10px] uppercase font-mono tracking-widest text-[#bf6a4b] dark:text-[#d9886c] flex items-center gap-1 font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-[#1b4332] dark:bg-[#52b788] animate-pulse" />
-              Data Scientist & AI
+              Data Scientist
             </span>
           </div>
         </button>

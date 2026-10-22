@@ -27,16 +27,8 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-4xl mx-auto flex flex-col items-center z-10"
+        className="max-w-4xl mx-auto flex flex-col items-center z-10 pt-4"
       >
-        {/* Top Status Pill - Muted Clay + Forest Green */}
-        <div className="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#dfbeae] dark:border-[#bf6a4b]/30 bg-[#f7eee8] dark:bg-[#bf6a4b]/15 backdrop-blur-xl shadow-sm">
-          <Sparkles className="w-4 h-4 text-[#1b4332] dark:text-[#52b788] animate-pulse" />
-          <span className="text-xs font-mono font-bold tracking-wide text-[#9e472a] dark:text-[#e29a80]">
-            {PERSONAL_INFO.status}
-          </span>
-        </div>
-
         {/* Hero Title with Word-by-Word Neon Glow & 100% Crisp Sharpness */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.12] mb-6">
           <GlowText text="Engineering Rigorous" /> <br />

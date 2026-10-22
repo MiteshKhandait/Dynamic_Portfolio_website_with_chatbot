@@ -3,13 +3,13 @@ import { TechSkill, Project, ExperienceItem } from '@/types/portfolio';
 export const PERSONAL_INFO = {
   name: "Mitesh Khandait",
   shortName: "MK",
-  title: "Data Scientist & AI / ML Engineer",
+  title: "Data Scientist",
   tagline: "Analytical Computer Science graduate specializing in agentic LLM systems, scalable data deduplication pipelines, and predictive machine learning models.",
-  summary: "Analytical CS graduate skilled in Python, SQL, data structures, and statistics, turning raw data into actionable insights via Pandas/NumPy EDA, scikit-learn modeling, and Seaborn/Matplotlib visualizations. Hands-on with supervised and unsupervised learning, feature engineering, and cross-validation, with clean, reproducible Git workflows and strong communication for stakeholder-facing impact.",
+  summary: "Data science is fundamentally the discipline of turning chaotic, real-world entropy into empirical clarity. In high-stakes environments—where strategic choices shape policy, millions of records drive operational integrity, and flawed assumptions compound catastrophically—a data scientist serves as the objective anchor. By pairing mathematical skepticism with deep domain context, we uncover structural patterns beneath noisy signals, quantify uncertainty, and build rigorous analytical systems that leaders can stake critical decisions upon.",
   email: "miteshkhandait1601@gmail.com",
   phone: "+91-9867435559",
-  location: "Pune, MH, India",
-  status: "Data Science Intern @ MITRA (State Data Authority)",
+  location: "Navi Mumbai, MH, India",
+  status: "Data Scientist",
   education: {
     institution: "Sinhgad Academy of Engineering",
     degree: "B.E. Computer Science",
@@ -23,11 +23,8 @@ export const PERSONAL_INFO = {
     "Data Structures and Algorithms in Python"
   ],
   socials: {
-    github: "https://github.com/MiteshK",
-    linkedin: "https://linkedin.com",
-    kaggle: "https://kaggle.com",
-    huggingface: "https://huggingface.co",
-    x: "https://x.com",
+    github: "https://github.com/MiteshKhandait",
+    linkedin: "https://www.linkedin.com/in/mitesh-khandait-42ba02191/",
   },
   stats: [
     { label: "Records Deduplicated", value: "319K+" },
@@ -103,8 +100,7 @@ export const PROJECTS: Project[] = [
       { label: 'File Formats', value: 'PDF / DOCX / TXT' }
     ],
     techStack: ['Python', 'AI Agents', 'LLM', 'Qwen3 8B', 'Ollama', 'Pydantic', 'AgentState', 'FastAPI'],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/MiteshK',
+    githubUrl: 'https://github.com/MiteshKhandait/LLM_DATA_FACTORY_AGENT',
     badge: 'In Progress // Featured AI'
   },
   {
@@ -125,8 +121,7 @@ export const PROJECTS: Project[] = [
       { label: 'Scoring Comparison', value: '6 Key Fields' }
     ],
     techStack: ['Python', 'Pandas', 'NumPy', 'YAML', 'VS Code', 'GitHub', 'Data Quality'],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/MiteshK',
+    githubUrl: 'https://github.com/MiteshKhandait/Kolhapur_Deduplication_Pipeline',
     badge: 'Government Scale Pipeline'
   },
   {
@@ -147,31 +142,8 @@ export const PROJECTS: Project[] = [
       { label: 'Driver Analysis', value: 'Contract & Usage' }
     ],
     techStack: ['Python', 'NumPy', 'Pandas', 'Scikit-Learn', 'Seaborn', 'Matplotlib'],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/MiteshK',
+    githubUrl: 'https://github.com/MiteshKhandait/Customer-Churn-Predictor',
     badge: 'Supervised ML Model'
-  },
-  {
-    id: 'gov-data-architecture',
-    title: 'Government Data Platform & Privacy-Preserving Architecture',
-    category: 'Data Architecture & Governance',
-    tagline: 'Backend data flow and privacy-preserving data monetization research under the State Data Authority (SDA) at MITRA.',
-    description: 'Conducted technical research and architecture design under the State Data Authority (SDA) at MITRA. Focused on anonymization and pseudonymization techniques, connector architectures, schema standardization, and data monetization frameworks for public sector datasets.',
-    architectureDetails: [
-      'Conducted extensive research on government data monetization and privacy-preserving data sharing, studying anonymization and pseudonymization techniques including k-anonymity',
-      'Explored practical mechanisms to transform raw administrative government datasets into secure, usable data products and services',
-      'Worked on backend and data architecture for a government data platform, designing the end-to-end flow from multiple data sources through connectors, APIs, schema standardization, data ingestion, storage, cataloging, and interoperability',
-      'Established structured schema cataloging to enable seamless, governed access across government departments'
-    ],
-    metrics: [
-      { label: 'Privacy Framework', value: 'k-Anonymity' },
-      { label: 'Architecture Type', value: 'Data Platform' },
-      { label: 'Authority', value: 'MITRA (SDA)' }
-    ],
-    techStack: ['Python', 'SQL', 'Data Governance', 'k-Anonymity', 'PostgreSQL', 'FastAPI'],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/MiteshK',
-    badge: 'GovTech Architecture'
   }
 ];
 

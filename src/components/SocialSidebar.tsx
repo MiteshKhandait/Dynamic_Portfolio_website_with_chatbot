@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
-import { GithubIcon, LinkedinIcon, TwitterXIcon, HuggingFaceIcon } from './BrandIcons';
+import { GithubIcon, LinkedinIcon } from './BrandIcons';
 
 export default function SocialSidebar() {
   return (
@@ -26,26 +26,6 @@ export default function SocialSidebar() {
           className="neon-button p-2 rounded-full text-[#22150c] dark:text-[#fdfbf7] hover:text-[#1b4332] dark:hover:text-[#52b788] hover:bg-[#f7eee8] dark:hover:bg-white/10 transition-all hover:scale-110"
         >
           <LinkedinIcon className="w-4 h-4" />
-        </a>
-
-        <a
-          href={PERSONAL_INFO.socials.x}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="X (Twitter)"
-          className="neon-button p-2 rounded-full text-[#22150c] dark:text-[#fdfbf7] hover:text-[#bf6a4b] dark:hover:text-[#d9886c] hover:bg-[#f7eee8] dark:hover:bg-white/10 transition-all hover:scale-110"
-        >
-          <TwitterXIcon className="w-4 h-4" />
-        </a>
-
-        <a
-          href={PERSONAL_INFO.socials.huggingface}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Hugging Face"
-          className="neon-button p-2 rounded-full text-[#22150c] dark:text-[#fdfbf7] hover:text-[#bf6a4b] dark:hover:text-[#d9886c] hover:bg-[#f7eee8] dark:hover:bg-white/10 transition-all hover:scale-110"
-        >
-          <HuggingFaceIcon className="w-4 h-4" />
         </a>
       </div>
 

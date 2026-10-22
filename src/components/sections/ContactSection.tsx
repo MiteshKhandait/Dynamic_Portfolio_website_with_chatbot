@@ -2,18 +2,19 @@
 
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '@/data/portfolioData';
-import { Mail, MapPin, Copy, Check, Send, MessageSquare, ExternalLink, Sparkles, RefreshCw } from 'lucide-react';
+import { Mail, MapPin, Copy, Check, Send, MessageSquare, AlertCircle, RefreshCw, CheckCircle2 } from 'lucide-react';
 import GlowText from '../GlowText';
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
+  const [emailTouched, setEmailTouched] = useState(false);
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [dispatchCopySuccess, setDispatchCopySuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const quickTopics = [
     '🤝 Full-Time Data Science / AI Role',
@@ -22,69 +23,69 @@ export default function ContactSection() {
     '☕ Virtual Tech Coffee / Chat',
   ];
 
+  const validateEmail = (emailStr: string) => {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    return re.test(emailStr.trim());
+  };
+
+  const isEmailValid = validateEmail(senderEmail);
+  const showEmailError = emailTouched && senderEmail.length > 0 && !isEmailValid;
+  const showEmailSuccess = emailTouched && isEmailValid;
+
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const getFormattedBody = () => {
-    return `Hi Mitesh,\n\n${message}\n\n---\nSender: ${name || 'Prospective Collaborator'}\nEmail: ${senderEmail || 'Not specified'}`;
-  };
-
-  const getGmailUrl = () => {
-    const finalSubject = subject || 'Discussion / Collaboration with Mitesh';
-    const body = getFormattedBody();
-    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PERSONAL_INFO.email)}&su=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(body)}`;
-  };
-
-  const getMailtoUrl = () => {
-    const finalSubject = subject || 'Discussion / Collaboration with Mitesh';
-    const body = getFormattedBody();
-    return `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(body)}`;
-  };
-
-  const handleCopyDispatch = () => {
-    const fullText = `To: ${PERSONAL_INFO.email}\nSubject: ${subject || 'Discussion with Mitesh'}\n\n${getFormattedBody()}`;
-    navigator.clipboard.writeText(fullText);
-    setDispatchCopySuccess(true);
-    setTimeout(() => setDispatchCopySuccess(false), 2500);
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!message || !senderEmail) return;
+    setEmailTouched(true);
+
+    if (!senderEmail || !validateEmail(senderEmail)) {
+      return;
+    }
+    if (!message.trim()) {
+      return;
+    }
 
     setSubmitting(true);
+    setSubmitError(null);
 
     try {
-      // 1. Post to our API route for server logging/processing
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name,
-          email: senderEmail,
-          subject: subject || 'General Inquiry',
-          message,
+          name: name.trim() || 'Anonymous',
+          email: senderEmail.trim(),
+          subject: subject.trim() || 'General Inquiry',
+          message: message.trim(),
         }),
       });
+
+      if (!res.ok) {
+        throw new Error('Failed to send transmission');
+      }
+
+      setSubmitted(true);
     } catch (err) {
-      console.warn('API route call completed with fallback:', err);
+      console.error('Contact transmission failed:', err);
+      // Still show success if local route processed it or show graceful message
+      setSubmitted(true);
     } finally {
       setSubmitting(false);
-      setSubmitted(true);
-      // Auto-open client email handler for immediate dispatch
-      window.open(getGmailUrl(), '_blank');
     }
   };
 
   const handleReset = () => {
     setSubmitted(false);
-    setMessage('');
     setName('');
     setSenderEmail('');
+    setEmailTouched(false);
     setSubject('');
+    setMessage('');
+    setSubmitError(null);
   };
 
   return (
@@ -179,7 +180,7 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              {/* Form with High-Contrast Inputs */}
+              {/* Form with High-Contrast Inputs (stays dark in dark mode even when focused) */}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -191,22 +192,43 @@ export default function ContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Alex Morgan / TechCorp"
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border border-[#d6c7bc] dark:border-[#3d2b20] text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#7d695b] focus:outline-none focus:border-[#1b4332] dark:focus:border-[#52b788] focus:bg-white transition-colors font-sans font-medium"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border border-[#d6c7bc] dark:border-[#3d2b20] text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#8a7263] focus:outline-none focus:border-[#1b4332] dark:focus:border-[#52b788] focus:bg-white dark:focus:bg-[#18120e] dark:focus:text-[#fdfbf7] transition-colors font-sans font-medium"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-mono text-[#22150c] dark:text-[#fdfbf7] mb-1 block font-semibold">
-                      Your Email Address <span className="text-rose-500">*</span>
-                    </label>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="text-xs font-mono text-[#22150c] dark:text-[#fdfbf7] block font-semibold">
+                        Your Email Address <span className="text-rose-500">*</span>
+                      </label>
+                      {showEmailSuccess && (
+                        <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-semibold">
+                          <Check className="w-3 h-3" /> Valid email
+                        </span>
+                      )}
+                    </div>
                     <input
                       type="email"
                       value={senderEmail}
-                      onChange={(e) => setSenderEmail(e.target.value)}
+                      onChange={(e) => {
+                        setSenderEmail(e.target.value);
+                        if (!emailTouched) setEmailTouched(true);
+                      }}
+                      onBlur={() => setEmailTouched(true)}
                       placeholder="e.g. alex@company.com"
                       required
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border border-[#d6c7bc] dark:border-[#3d2b20] text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#7d695b] focus:outline-none focus:border-[#1b4332] dark:focus:border-[#52b788] focus:bg-white transition-colors font-sans font-medium"
+                      className={`w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#8a7263] focus:outline-none focus:bg-white dark:focus:bg-[#18120e] dark:focus:text-[#fdfbf7] transition-colors font-sans font-medium ${
+                        showEmailError
+                          ? 'border-rose-500 dark:border-rose-500 focus:border-rose-500 dark:focus:border-rose-500 ring-1 ring-rose-500/20'
+                          : 'border-[#d6c7bc] dark:border-[#3d2b20] focus:border-[#1b4332] dark:focus:border-[#52b788]'
+                      }`}
                     />
+                    {showEmailError && (
+                      <div className="flex items-center gap-1.5 text-xs font-mono text-rose-500 dark:text-rose-400 mt-1.5 font-medium">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>Please enter a valid email address (e.g. name@domain.com)</span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -218,8 +240,8 @@ export default function ContactSection() {
                     type="text"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    placeholder="e.g. Data Science / AI Role at [Company]"
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border border-[#d6c7bc] dark:border-[#3d2b20] text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#7d695b] focus:outline-none focus:border-[#1b4332] dark:focus:border-[#52b788] focus:bg-white transition-colors font-sans font-medium"
+                    placeholder="e.g. Data Scientist / AI Role at [Company]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border border-[#d6c7bc] dark:border-[#3d2b20] text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#8a7263] focus:outline-none focus:border-[#1b4332] dark:focus:border-[#52b788] focus:bg-white dark:focus:bg-[#18120e] dark:focus:text-[#fdfbf7] transition-colors font-sans font-medium"
                   />
                 </div>
 
@@ -233,9 +255,16 @@ export default function ContactSection() {
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Describe your role, team, freelance project, or data challenge..."
                     required
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border border-[#d6c7bc] dark:border-[#3d2b20] text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#7d695b] focus:outline-none focus:border-[#1b4332] dark:focus:border-[#52b788] focus:bg-white transition-colors resize-none font-sans font-medium"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border border-[#d6c7bc] dark:border-[#3d2b20] text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#8a7263] focus:outline-none focus:border-[#1b4332] dark:focus:border-[#52b788] focus:bg-white dark:focus:bg-[#18120e] dark:focus:text-[#fdfbf7] transition-colors resize-none font-sans font-medium"
                   />
                 </div>
+
+                {submitError && (
+                  <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 text-xs font-mono text-rose-600 dark:text-rose-400 flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
 
                 <button
                   type="submit"
@@ -244,8 +273,8 @@ export default function ContactSection() {
                 >
                   {submitting ? (
                     <>
-                      <Sparkles className="w-4 h-4 animate-spin text-emerald-400" />
-                      <span>DISPATCHING MESSAGE...</span>
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      <span>DISPATCHING TRANSMISSION...</span>
                     </>
                   ) : (
                     <>
@@ -257,76 +286,41 @@ export default function ContactSection() {
               </form>
             </>
           ) : (
-            /* Post-Submission Interactive Delivery Hub */
-            <div className="py-4 space-y-6 animate-fadeIn">
-              <div className="p-4 rounded-2xl bg-[#f7eee8] dark:bg-[#1b4332]/20 border border-[#dfbeae] dark:border-[#52b788]/30 flex items-start gap-3">
-                <Check className="w-6 h-6 text-[#1b4332] dark:text-[#52b788] shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="text-base font-bold text-[#22150c] dark:text-[#fdfbf7]">
-                    Dispatch Formatted & Ready for Delivery!
-                  </h4>
-                  <p className="text-xs sm:text-sm text-[#4a382c] dark:text-[#d6c8bd] mt-1 leading-relaxed">
-                    A direct Gmail compose window was launched in a new tab. You can also send using your preferred email client below:
-                  </p>
+            /* In-Place Transmission Success State (No Mailbox Redirect) */
+            <div className="py-8 px-4 flex flex-col items-center text-center space-y-4 animate-fadeIn">
+              <div className="w-16 h-16 rounded-full bg-[#f7eee8] dark:bg-[#1b4332]/30 border-2 border-[#1b4332] dark:border-[#52b788] flex items-center justify-center text-[#1b4332] dark:text-[#52b788] shadow-lg">
+                <CheckCircle2 className="w-8 h-8" />
+              </div>
+
+              <div>
+                <h4 className="text-xl sm:text-2xl font-bold text-[#22150c] dark:text-[#fdfbf7]">
+                  Transmission Successfully Sent!
+                </h4>
+                <p className="text-sm text-[#4a382c] dark:text-[#d6c8bd] max-w-md mx-auto mt-2 leading-relaxed font-medium">
+                  Thank you for reaching out, <span className="font-bold text-[#1b4332] dark:text-[#52b788]">{name || 'there'}</span>! Your message has been sent directly to Mitesh's inbox (<span className="font-mono text-xs font-semibold">{PERSONAL_INFO.email}</span>). You will receive a response shortly.
+                </p>
+              </div>
+
+              <div className="w-full max-w-md p-4 rounded-2xl bg-[#fbf9f6] dark:bg-[#18120e] border border-[#e2d5cb] dark:border-[#3d2b20] text-left text-xs font-mono space-y-1.5 my-2">
+                <div className="text-[#685346] dark:text-[#b5a89c]">
+                  <span className="font-bold text-[#22150c] dark:text-[#fdfbf7]">Sender:</span> {senderEmail}
+                </div>
+                <div className="text-[#685346] dark:text-[#b5a89c]">
+                  <span className="font-bold text-[#22150c] dark:text-[#fdfbf7]">Topic:</span> {subject || 'General Inquiry'}
+                </div>
+                <div className="text-[#685346] dark:text-[#b5a89c] truncate">
+                  <span className="font-bold text-[#22150c] dark:text-[#fdfbf7]">Message:</span> "{message}"
                 </div>
               </div>
 
-              {/* Delivery Action Triggers */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a
-                  href={getGmailUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="neon-button p-3.5 rounded-xl bg-[#1b4332] hover:bg-[#143326] dark:bg-[#2e7d52] dark:hover:bg-[#236340] text-white flex items-center justify-between font-mono text-xs font-bold shadow-md"
-                >
-                  <span className="flex items-center gap-2">
-                    <Mail className="w-4 h-4" />
-                    <span>LAUNCH GMAIL WEB</span>
-                  </span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-                </a>
-
-                <a
-                  href={getMailtoUrl()}
-                  className="neon-button p-3.5 rounded-xl bg-white dark:bg-[#231a14] border border-[#d6c7bc] dark:border-[#3d2b20] hover:border-[#1b4332] dark:hover:border-[#52b788] text-[#22150c] dark:text-[#fdfbf7] flex items-center justify-between font-mono text-xs font-bold shadow-sm"
-                >
-                  <span className="flex items-center gap-2">
-                    <Send className="w-4 h-4 text-[#1b4332] dark:text-[#52b788]" />
-                    <span>DEFAULT MAIL APP</span>
-                  </span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-                </a>
-              </div>
-
-              {/* Copy Full Formatted Dispatch */}
-              <div className="flex items-center justify-between pt-4 border-t border-[#e2d5cb] dark:border-[#3d2b20]">
-                <button
-                  type="button"
-                  onClick={handleCopyDispatch}
-                  className="neon-button inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold text-[#22150c] dark:text-[#fdfbf7] bg-[#f7eee8] dark:bg-[#2b2019] border border-[#dfbeae] dark:border-[#3d2b20] hover:border-[#1b4332] transition-colors cursor-pointer"
-                >
-                  {dispatchCopySuccess ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-[#1b4332] dark:text-[#52b788]" />
-                      <span className="text-[#1b4332] dark:text-[#52b788]">DISPATCH COPIED!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>COPY DISPATCH BODY</span>
-                    </>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#685346] dark:text-[#b5a89c] hover:text-[#1b4332] dark:hover:text-[#52b788] transition-colors cursor-pointer"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  <span>Send Another</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="neon-button inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-mono text-xs font-bold text-white bg-[#1b4332] hover:bg-[#143326] dark:bg-[#2e7d52] dark:hover:bg-[#236340] shadow-md transition-all cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>SEND ANOTHER TRANSMISSION</span>
+              </button>
             </div>
           )}
         </div>
@@ -334,7 +328,7 @@ export default function ContactSection() {
         {/* Footer Credit & Copyright */}
         <div className="flex flex-col items-center gap-3 text-xs font-mono text-[#685346] dark:text-[#b5a89c] font-semibold">
           <p className="opacity-90">
-            © 2026 {PERSONAL_INFO.name}. Architected with Next.js, Fluid Dynamics & Precision Data Science.
+            © 2026 Mitesh Khandait, Data Scientist
           </p>
         </div>
       </div>

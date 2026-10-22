@@ -38,9 +38,9 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
           <GlowText text="Systems." />
         </h1>
 
-        {/* Narrative Subtitle - High Contrast Dark Coffee in Light Mode */}
+        {/* Quirky & Funny Narrative Subtitle */}
         <p className="max-w-2xl text-base sm:text-lg md:text-xl text-[#3e2d23] dark:text-[#e5ddd4] font-medium leading-relaxed mb-8">
-          Analytical CS graduate turning complex data into actionable impact. Specializing in agentic LLM document processing, high-volume enterprise deduplication pipelines, and predictive machine learning architectures.
+          I turn messy real-world data into cold, hard logic, babysit autonomous LLMs so they don't hallucinate crazy answers, and deduplicate hundreds of thousands of records so humans don't have to suffer in Excel. Powered by Python, statistics, and dangerous quantities of caffeine.
         </p>
 
         {/* Interactive Recruiter / Visitor Question Pills */}
@@ -82,24 +82,10 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
           </button>
         </div>
 
-        {/* Live Metrics Row */}
-        <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 w-full max-w-3xl pt-8 border-t border-[#d6c7bc] dark:border-[#3d2b20]">
-          {PERSONAL_INFO.stats.map((stat, i) => (
-            <div key={i} className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight bg-gradient-to-r from-[#1b4332] to-[#bf6a4b] dark:from-[#52b788] dark:to-[#d9886c] bg-clip-text text-transparent">
-                {stat.value}
-              </span>
-              <span className="text-xs font-bold text-[#685346] dark:text-[#b5a89c] mt-1">
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </div>
-
         {/* Scroll Wheel Indicator */}
         <button
           onClick={() => onNavigate(1)}
-          className="mt-12 flex flex-col items-center gap-1.5 text-[#685346] dark:text-[#b5a89c] hover:text-[#1b4332] dark:hover:text-[#52b788] transition-colors cursor-pointer group"
+          className="mt-14 flex flex-col items-center gap-1.5 text-[#685346] dark:text-[#b5a89c] hover:text-[#1b4332] dark:hover:text-[#52b788] transition-colors cursor-pointer group"
           aria-label="Scroll down to next section"
         >
           <span className="text-[10px] font-mono tracking-widest uppercase font-bold">

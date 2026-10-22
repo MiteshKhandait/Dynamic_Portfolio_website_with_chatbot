@@ -52,7 +52,7 @@ export default function ContactSection() {
     setSubmitting(true);
     setSubmitError(null);
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '9b347f64-a44d-4bb3-ad21-95e9a13653dd';
 
     try {
       // 1. Deliver live email straight to Gmail via Web3Forms if access key is set

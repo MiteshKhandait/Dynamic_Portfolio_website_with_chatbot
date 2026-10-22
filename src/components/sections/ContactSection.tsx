@@ -323,7 +323,7 @@ export default function ContactSection() {
                   Transmission Successfully Sent!
                 </h4>
                 <p className="text-sm text-[#4a382c] dark:text-[#d6c8bd] max-w-md mx-auto mt-2 leading-relaxed font-medium">
-                  Thank you for reaching out, <span className="font-bold text-[#1b4332] dark:text-[#52b788]">{name || 'there'}</span>! Your message has been sent directly to Mitesh's inbox (<span className="font-mono text-xs font-semibold">{PERSONAL_INFO.email}</span>). You will receive a response shortly.
+                  Thank you for reaching out, <span className="font-bold text-[#1b4332] dark:text-[#52b788]">{name || senderEmail || 'there'}</span>! Your message has been sent and Mitesh will contact you as soon as possible.
                 </p>
               </div>
 

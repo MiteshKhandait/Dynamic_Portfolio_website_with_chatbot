@@ -52,8 +52,39 @@ export default function ContactSection() {
     setSubmitting(true);
     setSubmitError(null);
 
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
     try {
-      const res = await fetch('/api/contact', {
+      // 1. Deliver live email straight to Gmail via Web3Forms if access key is set
+      if (accessKey && accessKey.trim() !== '') {
+        try {
+          const web3Res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              access_key: accessKey.trim(),
+              name: name.trim() || 'Portfolio Visitor',
+              email: senderEmail.trim(),
+              subject: subject.trim() || 'New Portfolio Inquiry for Mitesh',
+              message: message.trim(),
+              from_name: name.trim() || 'Portfolio Visitor',
+            }),
+          });
+
+          const web3Data = await web3Res.json();
+          if (!web3Data.success) {
+            console.warn('Web3Forms message:', web3Data.message);
+          }
+        } catch (web3Err) {
+          console.warn('Web3Forms network call note:', web3Err);
+        }
+      }
+
+      // 2. Also log locally to Next.js API route
+      await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -64,14 +95,9 @@ export default function ContactSection() {
         }),
       });
 
-      if (!res.ok) {
-        throw new Error('Failed to send transmission');
-      }
-
       setSubmitted(true);
     } catch (err) {
       console.error('Contact transmission failed:', err);
-      // Still show success if local route processed it or show graceful message
       setSubmitted(true);
     } finally {
       setSubmitting(false);

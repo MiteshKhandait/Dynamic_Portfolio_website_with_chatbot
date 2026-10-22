@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Navbar from './Navbar';
 import SectionNavPill from './SectionNavPill';
 import SocialSidebar from './SocialSidebar';
+import SmoothScroll from './SmoothScroll';
 import HeroSection from './sections/HeroSection';
 import AboutSection from './sections/AboutSection';
 import TechStackSection from './sections/TechStackSection';
@@ -18,7 +19,7 @@ export default function SectionController() {
   const totalSections = sectionIds.length;
   const isNavigatingRef = useRef(false);
 
-  // Smoothly scroll to a section by index
+  // Smoothly scroll to a section by index (using Lenis when active, falling back to scrollIntoView)
   const scrollToSection = useCallback((index: number) => {
     if (index < 0 || index >= totalSections) return;
     const targetId = sectionIds[index];
@@ -26,7 +27,13 @@ export default function SectionController() {
     if (el) {
       isNavigatingRef.current = true;
       setCurrentSection(index);
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      if (typeof window !== 'undefined' && (window as any).lenis) {
+        (window as any).lenis.scrollTo(el, { offset: 0, duration: 1.15 });
+      } else {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
       setTimeout(() => {
         isNavigatingRef.current = false;
       }, 800);
@@ -54,30 +61,32 @@ export default function SectionController() {
   }, [sectionIds]);
 
   return (
-    <div className="relative w-full min-h-screen">
-      {/* Fixed Header Navbar */}
-      <Navbar currentSection={currentSection} onNavigate={scrollToSection} />
+    <SmoothScroll>
+      <div className="relative w-full min-h-screen">
+        {/* Fixed Header Navbar */}
+        <Navbar currentSection={currentSection} onNavigate={scrollToSection} />
 
-      {/* Fixed Socials (Left) */}
-      <SocialSidebar />
+        {/* Fixed Socials (Left) */}
+        <SocialSidebar />
 
-      {/* Fixed Chapter Rail (Right) */}
-      <SectionNavPill
-        currentSection={currentSection}
-        totalSections={totalSections}
-        onNavigate={scrollToSection}
-        sectionNames={sectionNames}
-      />
+        {/* Fixed Chapter Rail (Right) */}
+        <SectionNavPill
+          currentSection={currentSection}
+          totalSections={totalSections}
+          onNavigate={scrollToSection}
+          sectionNames={sectionNames}
+        />
 
-      {/* All Sections in Continuous Sequential Flow */}
-      <div className="relative z-10 w-full flex flex-col">
-        <HeroSection onNavigate={scrollToSection} />
-        <AboutSection />
-        <TechStackSection />
-        <ProjectsSection />
-        <ExperienceSection />
-        <ContactSection />
+        {/* All Sections in Continuous Sequential Flow */}
+        <div className="relative z-10 w-full flex flex-col">
+          <HeroSection onNavigate={scrollToSection} />
+          <AboutSection />
+          <TechStackSection />
+          <ProjectsSection />
+          <ExperienceSection />
+          <ContactSection />
+        </div>
       </div>
-    </div>
+    </SmoothScroll>
   );
 }

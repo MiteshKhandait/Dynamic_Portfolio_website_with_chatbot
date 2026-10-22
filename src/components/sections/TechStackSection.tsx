@@ -1,17 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { TECH_SKILLS } from '@/data/portfolioData';
-import { TechSkill, SkillCategory } from '@/types/portfolio';
+import { SkillCategory } from '@/types/portfolio';
 import TechIcon from '../TechIcons';
 import WireframeGlobe from '../WireframeGlobe';
-import { Sparkles, Layers } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import GlowText from '../GlowText';
 
 export default function TechStackSection() {
   const [activeCategory, setActiveCategory] = useState<SkillCategory | 'all'>('all');
-  const [hoveredSkill, setHoveredSkill] = useState<TechSkill | null>(null);
 
   const categories: { label: string; value: SkillCategory | 'all' }[] = [
     { label: 'ALL TOOLS', value: 'all' },
@@ -58,7 +57,7 @@ export default function TechStackSection() {
           <GlowText text="TECH STACK" />
         </h2>
 
-        <p className="max-w-xl text-sm sm:text-base text-[#4a382c] dark:text-[#d6c8bd] mb-6 font-medium">
+        <p className="max-w-xl text-sm sm:text-base text-[#4a382c] dark:text-[#d6c8bd] mb-8 font-medium">
           Full-stack machine learning toolchain spanning mathematical model training,
           high-throughput inference engines, and cloud distributed orchestration.
         </p>
@@ -83,7 +82,7 @@ export default function TechStackSection() {
           })}
         </div>
 
-        {/* Amphitheater Stepped Tier Grid */}
+        {/* Amphitheater Stepped Tier Grid with Deep 3D Tiles & Word-Wrapped Titles */}
         <div className="flex flex-col items-center gap-3 sm:gap-4 w-full">
           {tiers.map((tier) => (
             <div
@@ -98,25 +97,19 @@ export default function TechStackSection() {
                   <motion.div
                     key={skill.id}
                     data-card="true"
-                    onMouseEnter={() => setHoveredSkill(skill)}
-                    onMouseLeave={() => setHoveredSkill(null)}
-                    whileHover={{ scale: 1.1, y: -4 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                    className={`relative group flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border transition-all duration-300 cursor-pointer ${
+                    whileHover={{ scale: 1.08, y: -6 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+                    className={`relative group flex flex-col items-center justify-center w-[84px] h-[82px] sm:w-[96px] sm:h-[92px] p-2 rounded-2xl border transition-all duration-300 cursor-pointer ${
                       isDimmed
-                        ? 'opacity-40 grayscale'
-                        : 'opacity-100 hover:border-[#1b4332] dark:hover:border-[#52b788] hover:shadow-[0_0_20px_rgba(27,67,50,0.25)]'
-                    } ${
-                      hoveredSkill?.id === skill.id
-                        ? 'bg-[#f7eee8] dark:bg-[#bf6a4b]/20 border-[#1b4332] dark:border-[#52b788] ring-2 ring-[#1b4332]/30 shadow-md'
-                        : 'bg-white dark:bg-[#231a14] border-[#d6c7bc] dark:border-[#3d2b20] shadow-sm'
-                    }`}
+                        ? 'opacity-30 grayscale pointer-events-none'
+                        : 'opacity-100 hover:border-[#1b4332] dark:hover:border-[#52b788] hover:shadow-[0_14px_30px_rgba(27,67,50,0.25),0_4px_10px_rgba(191,106,75,0.18)] dark:hover:shadow-[0_14px_34px_rgba(82,183,136,0.35),0_4px_12px_rgba(217,136,108,0.22)] hover:bg-gradient-to-b hover:from-white hover:to-[#fcf7f4] dark:hover:from-[#2a1e16] dark:hover:to-[#1e1510]'
+                    } bg-white dark:bg-[#231a14] border-[#d8c8bd] dark:border-[#3a271c] shadow-[0_3px_10px_rgba(34,21,12,0.06),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.05)]`}
                   >
-                    <div className="text-[#22150c] dark:text-[#fdfbf7] group-hover:text-[#1b4332] dark:group-hover:text-[#52b788] transition-colors">
+                    <div className="text-[#22150c] dark:text-[#fdfbf7] group-hover:text-[#1b4332] dark:group-hover:text-[#52b788] transition-transform duration-200 group-hover:scale-110">
                       <TechIcon id={skill.id} className="w-6 h-6 sm:w-7 sm:h-7" />
                     </div>
 
-                    <span className="text-[10px] sm:text-[11px] font-bold tracking-tight text-[#22150c] dark:text-[#fdfbf7] mt-1.5 truncate max-w-[90%]">
+                    <span className="text-[10px] sm:text-[10.5px] font-mono font-bold tracking-tight text-[#22150c] dark:text-[#fdfbf7] mt-1 text-center leading-[1.18] break-words line-clamp-2 w-full px-0.5 select-none">
                       {skill.name}
                     </span>
                   </motion.div>
@@ -124,34 +117,6 @@ export default function TechStackSection() {
               })}
             </div>
           ))}
-        </div>
-
-        {/* Dynamic Skill Details Inspection Tooltip */}
-        <div className="mt-8 h-14 flex items-center justify-center">
-          <AnimatePresence mode="wait">
-            {hoveredSkill ? (
-              <motion.div
-                key={hoveredSkill.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-[#bf6a4b]/40 bg-white dark:bg-[#231a14] backdrop-blur-xl shadow-xl shadow-[#1b4332]/10"
-              >
-                <div className="w-2 h-2 rounded-full bg-[#1b4332] dark:bg-[#52b788] animate-ping" />
-                <span className="font-mono font-bold text-xs text-[#1b4332] dark:text-[#52b788]">
-                  {hoveredSkill.name} [{hoveredSkill.level}]
-                </span>
-                <span className="text-xs text-[#3e2d23] dark:text-[#e5ddd4] border-l border-[#d6c7bc] dark:border-[#3d2b20] pl-3 font-medium">
-                  {hoveredSkill.description}
-                </span>
-              </motion.div>
-            ) : (
-              <div className="text-xs font-mono text-[#685346] dark:text-[#b5a89c] flex items-center gap-1.5 font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-[#bf6a4b]" />
-                <span>Hover over any module to inspect specialization & production usage</span>
-              </div>
-            )}
-          </AnimatePresence>
         </div>
       </div>
     </section>

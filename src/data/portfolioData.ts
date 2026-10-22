@@ -53,8 +53,8 @@ export const TECH_SKILLS: TechSkill[] = [
   // --- TIER 2: Machine Learning, Modeling & Evaluation (10 items) ---
   { id: 'scikitlearn', name: 'Scikit-Learn', category: 'ml-dl', tier: 2, level: 'Expert', description: 'RandomForestClassifier, Hyperparameter tuning, Cross-validation pipelines' },
   { id: 'randomforest', name: 'Random Forest', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Ensemble decision trees, Gini impurity, Feature importance analysis' },
-  { id: 'supervised', name: 'Supervised ML', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Classification, Regression, Churn prediction, Cross-validation' },
-  { id: 'unsupervised', name: 'Unsupervised ML', category: 'ml-dl', tier: 2, level: 'Advanced', description: 'Clustering, Customer segmentation, Pattern anomaly detection' },
+  { id: 'supervised', name: 'Supervised Learning', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Classification, Regression, Churn prediction, Cross-validation' },
+  { id: 'unsupervised', name: 'Unsupervised Learning', category: 'ml-dl', tier: 2, level: 'Advanced', description: 'Clustering, Customer segmentation, Pattern anomaly detection' },
   { id: 'feature-eng', name: 'Feature Eng.', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Encoding, Scaling, Target leakage avoidance, Behavioral indicators' },
   { id: 'crossval', name: 'Cross-Validation', category: 'ml-dl', tier: 2, level: 'Expert', description: 'K-Fold stratified splits, Overfitting prevention, Model generalization' },
   { id: 'seaborn', name: 'Seaborn', category: 'data-eng', tier: 2, level: 'Expert', description: 'Correlation matrices, Factor plots, Statistical relationship heatmaps' },

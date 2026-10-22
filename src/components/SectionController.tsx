@@ -33,69 +33,25 @@ export default function SectionController() {
     }
   }, [sectionIds, totalSections]);
 
-  // Update current section as user scrolls through the page
+  // Natural scroll listener: tracks current focal section smoothly as user scrolls freely
   useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: '-20% 0px -40% 0px',
-      threshold: [0.1, 0.5],
-    };
-
-    const handleIntersect: IntersectionObserverCallback = (entries) => {
+    const handleScroll = () => {
       if (isNavigatingRef.current) return;
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const index = sectionIds.indexOf(entry.target.id);
-          if (index !== -1) {
-            setCurrentSection(index);
-          }
-        }
-      });
-    };
+      const scrollPosition = window.scrollY + window.innerHeight * 0.35;
 
-    const observer = new IntersectionObserver(handleIntersect, observerOptions);
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [sectionIds]);
-
-  // Enhanced Wheel Navigation: Allows seamless scroll wheel down/up between sections
-  useEffect(() => {
-    let lastWheelTime = 0;
-
-    const handleWheel = (e: WheelEvent) => {
-      // If user is inside an expanded modal or actively dragging, don't hijack
-      if (document.querySelector('[role="dialog"]') || isNavigatingRef.current) return;
-
-      const now = performance.now();
-      // Detect decisive wheel roll
-      if (Math.abs(e.deltaY) > 60 && now - lastWheelTime > 900) {
-        lastWheelTime = now;
-        if (e.deltaY > 0) {
-          // Scroll Wheel Down ➔ Next Section
-          if (currentSection < totalSections - 1) {
-            scrollToSection(currentSection + 1);
-          }
-        } else {
-          // Scroll Wheel Up ➔ Previous Section
-          if (currentSection > 0) {
-            scrollToSection(currentSection - 1);
-          }
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sectionIds[i]);
+        if (el && el.offsetTop <= scrollPosition) {
+          setCurrentSection(i);
+          break;
         }
       }
     };
 
-    window.addEventListener('wheel', handleWheel, { passive: true });
-    return () => {
-      window.removeEventListener('wheel', handleWheel);
-    };
-  }, [currentSection, totalSections, scrollToSection]);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [sectionIds]);
 
   return (
     <div className="relative w-full min-h-screen">

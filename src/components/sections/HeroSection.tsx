@@ -21,16 +21,16 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
   return (
     <section
       id="intro"
-      className="relative w-full min-h-screen flex flex-col items-center justify-center px-4 sm:px-8 py-20 text-center select-none"
+      className="relative w-full min-h-screen flex flex-col items-center justify-center px-4 sm:px-8 pt-24 pb-12 sm:pt-28 sm:pb-16 text-center select-none"
     >
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-4xl mx-auto flex flex-col items-center z-10 pt-4"
+        className="max-w-4xl mx-auto flex flex-col items-center z-10"
       >
         {/* Hero Title with Word-by-Word Neon Glow & 100% Crisp Sharpness */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.12] mb-6">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.12] mb-4 sm:mb-5">
           <GlowText text="Engineering Rigorous" /> <br />
           <span className="bg-gradient-to-r from-[#1b4332] via-[#2d6a4f] to-[#bf6a4b] dark:from-[#52b788] dark:via-[#40916c] dark:to-[#d9886c] bg-clip-text text-transparent">
             AI & Data Science
@@ -39,18 +39,18 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
         </h1>
 
         {/* Quirky & Funny Narrative Subtitle */}
-        <p className="max-w-2xl text-base sm:text-lg md:text-xl text-[#3e2d23] dark:text-[#e5ddd4] font-medium leading-relaxed mb-8">
+        <p className="max-w-2xl text-sm sm:text-base md:text-lg text-[#3e2d23] dark:text-[#e5ddd4] font-medium leading-relaxed mb-6">
           I turn messy real-world data into cold, hard logic, babysit autonomous LLMs so they don't hallucinate crazy answers, and deduplicate hundreds of thousands of records so humans don't have to suffer in Excel. Powered by Python, statistics, and dangerous quantities of caffeine.
         </p>
 
         {/* Interactive Recruiter / Visitor Question Pills */}
-        <div className="w-full max-w-2xl mb-10 flex flex-col items-center">
-          <div className="text-xs font-mono uppercase tracking-widest text-[#685346] dark:text-[#b5a89c] mb-3 flex items-center gap-1.5 font-bold">
+        <div className="w-full max-w-2xl mb-8 flex flex-col items-center">
+          <div className="text-xs font-mono uppercase tracking-widest text-[#685346] dark:text-[#b5a89c] mb-2.5 flex items-center gap-1.5 font-bold">
             <Terminal className="w-3.5 h-3.5 text-[#1b4332] dark:text-[#52b788]" />
             <span>Interactive Explorer // Click to inspect</span>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2.5">
+          <div className="flex flex-wrap justify-center gap-2">
             {promptPills.map((pill, i) => (
               <button
                 key={i}
@@ -85,7 +85,7 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
         {/* Scroll Wheel Indicator */}
         <button
           onClick={() => onNavigate(1)}
-          className="mt-14 flex flex-col items-center gap-1.5 text-[#685346] dark:text-[#b5a89c] hover:text-[#1b4332] dark:hover:text-[#52b788] transition-colors cursor-pointer group"
+          className="mt-8 sm:mt-10 flex flex-col items-center gap-1.5 text-[#685346] dark:text-[#b5a89c] hover:text-[#1b4332] dark:hover:text-[#52b788] transition-colors cursor-pointer group"
           aria-label="Scroll down to next section"
         >
           <span className="text-[10px] font-mono tracking-widest uppercase font-bold">

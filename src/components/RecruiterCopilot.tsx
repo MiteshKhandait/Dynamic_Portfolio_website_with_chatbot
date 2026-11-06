@@ -127,6 +127,22 @@ export default function RecruiterCopilot() {
     }
   }, [messages, isLoading, isOpen]);
 
+  // Prevent Lenis smooth-scroll from capturing wheel events when the chat modal is open
+  useEffect(() => {
+    if (typeof window !== 'undefined' && (window as any).lenis) {
+      if (isOpen) {
+        (window as any).lenis.stop();
+      } else {
+        (window as any).lenis.start();
+      }
+    }
+    return () => {
+      if (typeof window !== 'undefined' && (window as any).lenis) {
+        (window as any).lenis.start();
+      }
+    };
+  }, [isOpen]);
+
   const handleSend = async (questionText?: string) => {
     const query = (questionText || input).trim();
     if (!query || isLoading) return;
@@ -259,7 +275,9 @@ export default function RecruiterCopilot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.95 }}
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[94vw] sm:w-[440px] max-h-[85vh] sm:h-[620px] flex flex-col rounded-2xl bg-[#fbf9f6] dark:bg-[#18120e] border border-stone-300 dark:border-stone-800 shadow-2xl overflow-hidden backdrop-blur-2xl"
+            data-lenis-prevent
+            onWheel={(e) => e.stopPropagation()}
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[94vw] sm:w-[440px] max-h-[85vh] sm:h-[620px] flex flex-col rounded-2xl bg-[#fbf9f6] dark:bg-[#18120e] border border-stone-300 dark:border-stone-800 shadow-2xl overflow-hidden backdrop-blur-2xl overscroll-contain"
           >
             {/* --- TOP HEADER BAR --- */}
             <div className="flex items-center justify-between px-4 py-3.5 bg-stone-100 dark:bg-[#120d0a] border-b border-stone-200 dark:border-stone-800">
@@ -311,7 +329,11 @@ export default function RecruiterCopilot() {
                   <Sparkles className="w-3 h-3 text-[#bf6a4b]" />
                   Suggested Evaluation Prompts:
                 </div>
-                <div className="flex flex-wrap gap-1.5 max-h-[110px] overflow-y-auto no-scrollbar">
+                <div
+                  data-lenis-prevent
+                  onWheel={(e) => e.stopPropagation()}
+                  className="flex flex-wrap gap-1.5 max-h-[110px] overflow-y-auto no-scrollbar overscroll-contain"
+                >
                   {STARTER_QUESTIONS.map((q, idx) => (
                     <button
                       key={idx}
@@ -326,7 +348,11 @@ export default function RecruiterCopilot() {
             )}
 
             {/* --- MESSAGE STREAM --- */}
-            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 text-sm">
+            <div
+              data-lenis-prevent
+              onWheel={(e) => e.stopPropagation()}
+              className="flex-1 overflow-y-auto px-4 py-4 space-y-4 text-sm overscroll-contain"
+            >
               {messages.map((msg) => {
                 const isUser = msg.sender === 'user';
                 return (

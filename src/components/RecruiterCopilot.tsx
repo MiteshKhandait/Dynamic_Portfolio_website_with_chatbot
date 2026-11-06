@@ -13,7 +13,8 @@ import {
   User,
   Copy,
   Check,
-  ChevronDown
+  ChevronDown,
+  Volume2
 } from 'lucide-react';
 import { STARTER_QUESTIONS, ActionLink } from '@/data/recruiterKnowledge';
 
@@ -99,6 +100,50 @@ function parseInlineMarkdown(text: string): string {
   return parsed;
 }
 
+// Gentle Web Audio API synthesizer for the arrival chime / notification pop
+function playBlimpSound() {
+  if (typeof window === 'undefined') return;
+  try {
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    if (ctx.state === 'suspended') {
+      ctx.resume();
+    }
+    const now = ctx.currentTime;
+
+    // Friendly bright chime tone 1 (D5 -> A5)
+    const osc1 = ctx.createOscillator();
+    const gain1 = ctx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(587.33, now);
+    osc1.frequency.exponentialRampToValueAtTime(880, now + 0.1);
+    gain1.gain.setValueAtTime(0.001, now);
+    gain1.gain.linearRampToValueAtTime(0.24, now + 0.03);
+    gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+    osc1.connect(gain1);
+    gain1.connect(ctx.destination);
+    osc1.start(now);
+    osc1.stop(now + 0.35);
+
+    // Tone 2 (A5 -> D6 shimmer pop)
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(880, now + 0.08);
+    osc2.frequency.exponentialRampToValueAtTime(1174.66, now + 0.18);
+    gain2.gain.setValueAtTime(0.001, now + 0.08);
+    gain2.gain.linearRampToValueAtTime(0.2, now + 0.12);
+    gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+    osc2.connect(gain2);
+    gain2.connect(ctx.destination);
+    osc2.start(now + 0.08);
+    osc2.stop(now + 0.45);
+  } catch {
+    // Autoplay restrictions or audio device busy
+  }
+}
+
 export default function RecruiterCopilot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
@@ -108,9 +153,44 @@ export default function RecruiterCopilot() {
   const [hasInteracted, setHasInteracted] = useState(false);
   const [limitReached, setLimitReached] = useState(false);
   const [remainingCount, setRemainingCount] = useState<number | null>(null);
+  const [hasPoppedIn, setHasPoppedIn] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Trigger arrival chime and welcoming robot bounce
+  useEffect(() => {
+    let played = false;
+
+    const triggerWelcome = () => {
+      if (played) return;
+      played = true;
+      setHasPoppedIn(true);
+      playBlimpSound();
+      cleanup();
+    };
+
+    const cleanup = () => {
+      window.removeEventListener('pointerdown', triggerWelcome);
+      window.removeEventListener('scroll', triggerWelcome);
+      window.removeEventListener('keydown', triggerWelcome);
+    };
+
+    // Try playing automatically after 1.5s
+    const timer = setTimeout(() => {
+      triggerWelcome();
+    }, 1500);
+
+    // Register user gesture listeners to guarantee sound plays on first interaction
+    window.addEventListener('pointerdown', triggerWelcome, { once: true });
+    window.addEventListener('scroll', triggerWelcome, { once: true });
+    window.addEventListener('keydown', triggerWelcome, { once: true });
+
+    return () => {
+      clearTimeout(timer);
+      cleanup();
+    };
+  }, []);
 
   // Listen to external custom events (e.g. from Navbar "Ask AI" button)
   useEffect(() => {
@@ -243,38 +323,41 @@ export default function RecruiterCopilot() {
             {/* Interactive Speech Bubble */}
             <motion.button
               onClick={() => {
+                playBlimpSound();
                 setIsOpen(true);
                 setTimeout(() => inputRef.current?.focus(), 250);
               }}
-              initial={{ opacity: 0, y: 8, scale: 0.92 }}
+              initial={{ opacity: 0, y: 15, scale: 0.85 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ delay: 0.6, type: 'spring', damping: 20 }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               aria-label="Ask Mitesh's AI Assistant"
-              className="group mb-2 mr-3 px-3.5 py-1.5 rounded-2xl bg-white/95 dark:bg-[#18120e]/95 text-stone-800 dark:text-stone-100 border border-stone-200 dark:border-stone-700 shadow-xl backdrop-blur-md cursor-pointer flex items-center gap-2 relative before:content-[''] before:absolute before:-bottom-1.5 before:right-6 before:w-3 before:h-3 before:bg-white dark:before:bg-[#18120e] before:rotate-45 before:border-r before:border-b before:border-stone-200 dark:before:border-stone-700"
+              className="group mb-2 mr-3 px-3.5 py-1.5 rounded-2xl bg-white/95 dark:bg-[#18120e]/95 text-stone-800 dark:text-stone-100 border border-stone-200 dark:border-stone-700 shadow-xl backdrop-blur-md cursor-pointer flex items-center gap-2 relative before:content-[''] before:absolute before:-bottom-1.5 before:right-8 before:w-3 before:h-3 before:bg-white dark:before:bg-[#18120e] before:rotate-45 before:border-r before:border-b before:border-stone-200 dark:before:border-stone-700"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
               </span>
               <span className="text-xs font-bold tracking-tight text-stone-900 dark:text-stone-100 group-hover:text-[#bf6a4b] transition-colors">
-                Ask Mitesh&apos;s AI ✨
+                Hi! I&apos;m Mitesh&apos;s AI 🤖
               </span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-mono font-semibold">
-                Online
+              <span className="flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-mono font-semibold">
+                <Volume2 className="w-2.5 h-2.5" />
+                Ask me!
               </span>
             </motion.button>
 
             {/* Floating 3D Robot Figure */}
             <div className="relative group cursor-pointer flex flex-col items-center">
               {/* Soft Ambient Radial Backlight Aura */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-gradient-to-tr from-cyan-500/25 via-[#bf6a4b]/20 to-emerald-500/20 blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-gradient-to-tr from-cyan-500/30 via-[#bf6a4b]/20 to-emerald-500/25 blur-2xl pointer-events-none group-hover:scale-130 transition-transform duration-500" />
 
               {/* Floating Robot Body */}
               <motion.div
                 animate={{
                   y: [0, -10, 0],
-                  rotate: [0, 1.5, -1.5, 0]
+                  rotate: [0, 1.2, -1.2, 0]
                 }}
                 transition={{
                   y: { repeat: Infinity, duration: 3.2, ease: 'easeInOut' },
@@ -283,33 +366,34 @@ export default function RecruiterCopilot() {
                 whileHover={{ scale: 1.08, rotate: 0 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => {
+                  playBlimpSound();
                   setIsOpen(true);
                   setTimeout(() => inputRef.current?.focus(), 250);
                 }}
-                className="relative z-10 w-24 h-28 sm:w-28 sm:h-32 flex items-center justify-center filter drop-shadow-[0_12px_24px_rgba(34,211,238,0.3)] transition-transform"
+                className="relative z-10 w-24 sm:w-32 h-auto flex items-center justify-center filter drop-shadow-[0_16px_30px_rgba(34,211,238,0.35)] transition-transform"
               >
                 <Image
                   src="/robot_avatar.png"
                   alt="Mitesh's AI Robot"
-                  width={120}
-                  height={130}
+                  width={447}
+                  height={846}
                   priority
-                  className="w-full h-full object-contain select-none pointer-events-auto"
+                  className="w-full h-auto object-contain select-none pointer-events-auto"
                 />
               </motion.div>
 
               {/* Dynamic Contact Floor Shadow */}
               <motion.div
                 animate={{
-                  scale: [1, 0.78, 1],
-                  opacity: [0.5, 0.22, 0.5]
+                  scale: [1, 0.75, 1],
+                  opacity: [0.55, 0.22, 0.55]
                 }}
                 transition={{
                   repeat: Infinity,
                   duration: 3.2,
                   ease: 'easeInOut'
                 }}
-                className="w-16 h-3 rounded-full bg-stone-900/40 dark:bg-black/60 blur-[3px] -mt-1 pointer-events-none"
+                className="w-20 sm:w-24 h-3.5 rounded-full bg-stone-900/40 dark:bg-black/60 blur-[4px] -mt-2 pointer-events-none"
               />
             </div>
           </motion.div>

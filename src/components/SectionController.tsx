@@ -11,6 +11,7 @@ import TechStackSection from './sections/TechStackSection';
 import ProjectsSection from './sections/ProjectsSection';
 import ExperienceSection from './sections/ExperienceSection';
 import ContactSection from './sections/ContactSection';
+import RecruiterCopilot from './RecruiterCopilot';
 
 export default function SectionController() {
   const [currentSection, setCurrentSection] = useState(0);
@@ -86,6 +87,9 @@ export default function SectionController() {
           <ExperienceSection />
           <ContactSection />
         </div>
+
+        {/* Floating AI Recruiter Copilot */}
+        <RecruiterCopilot />
       </div>
     </SmoothScroll>
   );

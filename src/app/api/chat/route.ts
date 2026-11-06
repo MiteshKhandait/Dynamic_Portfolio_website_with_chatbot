@@ -6,6 +6,41 @@ import {
   ActionLink
 } from '@/data/recruiterKnowledge';
 
+// Rate Limiting Protection (Prevents automated spam and quota exhaustion)
+interface RateLimitEntry {
+  count: number;
+  resetTime: number;
+}
+
+const rateLimitMap = new Map<string, RateLimitEntry>();
+const MAX_MESSAGES_PER_HOUR = 15;
+const WINDOW_MS = 60 * 60 * 1000; // 1 hour window
+
+function checkRateLimit(clientId: string): { allowed: boolean; remaining: number } {
+  const now = Date.now();
+
+  // Clean expired entries
+  for (const [key, entry] of rateLimitMap.entries()) {
+    if (entry.resetTime < now) {
+      rateLimitMap.delete(key);
+    }
+  }
+
+  const existing = rateLimitMap.get(clientId);
+
+  if (!existing || existing.resetTime < now) {
+    rateLimitMap.set(clientId, { count: 1, resetTime: now + WINDOW_MS });
+    return { allowed: true, remaining: MAX_MESSAGES_PER_HOUR - 1 };
+  }
+
+  if (existing.count >= MAX_MESSAGES_PER_HOUR) {
+    return { allowed: false, remaining: 0 };
+  }
+
+  existing.count += 1;
+  return { allowed: true, remaining: MAX_MESSAGES_PER_HOUR - existing.count };
+}
+
 // Dynamic action linker: extracts relevant repo / contact chips based on query/answer content
 function getContextActions(query: string, text: string): ActionLink[] {
   const combined = (query + ' ' + text).toLowerCase();
@@ -74,6 +109,29 @@ export async function POST(req: NextRequest) {
     }
 
     const trimmedQuery = message.trim().slice(0, 1000);
+
+    // Client Identification for Rate Limiting
+    const forwardedFor = req.headers.get('x-forwarded-for');
+    const realIp = req.headers.get('x-real-ip');
+    const clientId = forwardedFor ? forwardedFor.split(',')[0].trim() : (realIp || 'anonymous-client');
+
+    const rateLimit = checkRateLimit(clientId);
+
+    if (!rateLimit.allowed) {
+      return NextResponse.json({
+        answer: "### 🛑 Session Question Limit Reached\n\nYou have used your **15 questions for this session** to protect the demo from automated bot exhaustion. Mitesh would love to speak with you directly!\n\nPlease reach out via the **Direct Inbox form** below or email **miteshkhandait1601@gmail.com**.",
+        actions: [
+          { label: 'Jump to Direct Inbox Form', url: '#contact', type: 'internal' },
+          { label: 'Send Direct Email', url: 'mailto:miteshkhandait1601@gmail.com', type: 'email' },
+          { label: 'Connect on LinkedIn', url: 'https://www.linkedin.com/in/mitesh-khandait-42ba02191/', type: 'external' }
+        ],
+        mode: 'limited',
+        model: 'Rate Limiter',
+        limitReached: true,
+        remaining: 0
+      });
+    }
+
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
 
     // Mode 1: Gemini Live AI (if GEMINI_API_KEY is configured)
@@ -110,7 +168,8 @@ export async function POST(req: NextRequest) {
             answer: generatedText,
             actions,
             mode: 'gemini',
-            model: 'gemini-3.8-flash'
+            model: 'Gemini 3.8 Flash',
+            remaining: rateLimit.remaining
           });
         }
       } catch (geminiErr: unknown) {
@@ -124,7 +183,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       ...localResult,
       mode: 'local',
-      model: 'In-App Knowledge Engine'
+      model: 'In-App Knowledge Engine',
+      remaining: rateLimit.remaining
     });
   } catch (err: unknown) {
     console.error('Chat API Error:', err);

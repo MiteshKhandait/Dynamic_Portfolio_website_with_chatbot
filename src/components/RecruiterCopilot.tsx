@@ -105,6 +105,8 @@ export default function RecruiterCopilot() {
   const [isLoading, setIsLoading] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [limitReached, setLimitReached] = useState(false);
+  const [remainingCount, setRemainingCount] = useState<number | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -168,6 +170,13 @@ export default function RecruiterCopilot() {
       });
 
       const data = await res.json();
+
+      if (data.limitReached) {
+        setLimitReached(true);
+      }
+      if (typeof data.remaining === 'number') {
+        setRemainingCount(data.remaining);
+      }
 
       const aiMessage: Message = {
         id: `ai-${Date.now()}`,
@@ -468,13 +477,17 @@ export default function RecruiterCopilot() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about projects, Qwen3 LLM, deduplication, hire..."
-                  disabled={isLoading}
+                  placeholder={
+                    limitReached
+                      ? 'Session limit reached (15/15). Reach Mitesh via contact form!'
+                      : 'Ask about projects, Qwen3 LLM, deduplication, hire...'
+                  }
+                  disabled={isLoading || limitReached}
                   className="flex-1 text-[13px] px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#18120e] text-stone-900 dark:text-stone-100 border border-stone-300 dark:border-stone-700 focus:outline-none focus:border-[#bf6a4b] focus:ring-1 focus:ring-[#bf6a4b] disabled:opacity-50 transition-all placeholder:text-stone-400 dark:placeholder:text-stone-500"
                 />
                 <button
                   type="submit"
-                  disabled={!input.trim() || isLoading}
+                  disabled={!input.trim() || isLoading || limitReached}
                   aria-label="Send query"
                   className="p-2.5 rounded-xl bg-[#bf6a4b] text-white hover:bg-[#a5593c] disabled:opacity-40 disabled:hover:bg-[#bf6a4b] transition-all shadow-sm active:scale-95"
                 >
@@ -482,7 +495,13 @@ export default function RecruiterCopilot() {
                 </button>
               </form>
               <div className="flex items-center justify-between mt-2 px-1 text-[10px] text-stone-500 dark:text-stone-500">
-                <span>Free recruiter AI copilot • 100% verified data</span>
+                <span>
+                  {limitReached
+                    ? 'Limit reached (15/15) • Connect via contact form'
+                    : remainingCount !== null
+                    ? `${remainingCount} question${remainingCount === 1 ? '' : 's'} remaining this session`
+                    : 'Fair-use demo • 15 questions/session'}
+                </span>
                 <span className="text-[#bf6a4b] font-medium">Navi Mumbai, India</span>
               </div>
             </div>

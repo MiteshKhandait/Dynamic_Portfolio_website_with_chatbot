@@ -140,26 +140,33 @@ export async function POST(req: NextRequest) {
         const client = new GoogleGenAI({ apiKey });
 
         let generatedText: string | null = null;
+        let usedModel = 'Gemini 3.5 Flash';
 
-        // Try modern interactions API first
         try {
-          const interaction = await client.interactions.create({
-            model: 'gemini-3.8-flash',
-            input: trimmedQuery,
-            system_instruction: COPILOT_SYSTEM_PROMPT
-          });
-          generatedText = interaction.output_text ?? null;
-        } catch (interactionsErr) {
-          console.warn('[Gemini API] interactions.create error, falling back to generateContent:', interactionsErr);
-          // Fallback to models.generateContent with gemini-3.8-flash
+          // Fast, high-throughput Gemini 3.5 Flash-Lite
           const response = await client.models.generateContent({
-            model: 'gemini-3.8-flash',
+            model: 'gemini-3.5-flash-lite',
             contents: trimmedQuery,
             config: {
               systemInstruction: COPILOT_SYSTEM_PROMPT
             }
           });
           generatedText = response.text || null;
+        } catch (liteErr) {
+          console.warn('[Gemini API] 3.5-flash-lite retry with 3.8-flash:', liteErr);
+          try {
+            const fallbackRes = await client.models.generateContent({
+              model: 'gemini-3.8-flash',
+              contents: trimmedQuery,
+              config: {
+                systemInstruction: COPILOT_SYSTEM_PROMPT
+              }
+            });
+            generatedText = fallbackRes.text || null;
+            usedModel = 'Gemini 3.8 Flash';
+          } catch (flashErr) {
+            console.warn('[Gemini API] Both models threw error, switching to knowledge engine:', flashErr);
+          }
         }
 
         if (generatedText) {
@@ -168,7 +175,7 @@ export async function POST(req: NextRequest) {
             answer: generatedText,
             actions,
             mode: 'gemini',
-            model: 'Gemini 3.8 Flash',
+            model: usedModel,
             remaining: rateLimit.remaining
           });
         }

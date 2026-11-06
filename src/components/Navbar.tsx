@@ -84,15 +84,6 @@ export default function Navbar({ currentSection, onNavigate }: NavbarProps) {
             })}
           </nav>
 
-          {/* Ask AI Copilot CTA (desktop) */}
-          <button
-            onClick={() => window.dispatchEvent(new CustomEvent('open-recruiter-copilot'))}
-            className="hidden sm:flex neon-button items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider bg-[#bf6a4b] text-white hover:bg-[#a5593c] transition-colors shadow-sm cursor-pointer"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            <span>ASK AI</span>
-          </button>
-
           {/* Resume CTA (desktop) */}
           <a
             href="/Mitesh_Khandait_Resume.pdf"
@@ -182,17 +173,7 @@ export default function Navbar({ currentSection, onNavigate }: NavbarProps) {
                 })}
               </div>
 
-              <div className="pt-3 border-t border-[#e2d5cb] dark:border-[#3d2b20] flex flex-col gap-2">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    window.dispatchEvent(new CustomEvent('open-recruiter-copilot'));
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-bold tracking-wider bg-[#bf6a4b] text-white hover:bg-[#a5593c] transition-colors shadow-sm cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                  <span>ASK MITESH&apos;S AI COPILOT</span>
-                </button>
+              <div className="pt-3 border-t border-[#e2d5cb] dark:border-[#3d2b20]">
                 <a
                   href="/Mitesh_Khandait_Resume.pdf"
                   download="Mitesh_Khandait_Resume.pdf"

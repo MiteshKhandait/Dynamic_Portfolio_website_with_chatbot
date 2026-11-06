@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles,
@@ -229,49 +230,88 @@ export default function RecruiterCopilot() {
 
   return (
     <>
-      {/* --- FLOATING LAUNCHER PILL (Bottom Right) --- */}
+      {/* --- FLOATING 3D ROBOT MASCOT (Bottom Right) --- */}
       <AnimatePresence>
         {!isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            initial={{ opacity: 0, scale: 0.6, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40"
+            exit={{ opacity: 0, scale: 0.6, y: 30 }}
+            transition={{ type: 'spring', damping: 22, stiffness: 300 }}
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end select-none"
           >
-            <button
+            {/* Interactive Speech Bubble */}
+            <motion.button
               onClick={() => {
                 setIsOpen(true);
                 setTimeout(() => inputRef.current?.focus(), 250);
               }}
-              aria-label="Open Mitesh's AI Recruiter Copilot"
-              className="group relative flex items-center gap-3 px-4 py-3 rounded-full bg-[#18120e] dark:bg-[#18120e] text-white border border-[#bf6a4b]/40 shadow-xl hover:shadow-[0_0_30px_rgba(191,106,75,0.4)] hover:border-[#bf6a4b] transition-all duration-300 backdrop-blur-md active:scale-95"
+              initial={{ opacity: 0, y: 8, scale: 0.92 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              aria-label="Ask Mitesh's AI Assistant"
+              className="group mb-2 mr-3 px-3.5 py-1.5 rounded-2xl bg-white/95 dark:bg-[#18120e]/95 text-stone-800 dark:text-stone-100 border border-stone-200 dark:border-stone-700 shadow-xl backdrop-blur-md cursor-pointer flex items-center gap-2 relative before:content-[''] before:absolute before:-bottom-1.5 before:right-6 before:w-3 before:h-3 before:bg-white dark:before:bg-[#18120e] before:rotate-45 before:border-r before:border-b before:border-stone-200 dark:before:border-stone-700"
             >
-              {/* Outer pulsing ring */}
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
               </span>
+              <span className="text-xs font-bold tracking-tight text-stone-900 dark:text-stone-100 group-hover:text-[#bf6a4b] transition-colors">
+                Ask Mitesh&apos;s AI ✨
+              </span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-mono font-semibold">
+                Online
+              </span>
+            </motion.button>
 
-              {/* Bot Icon with glowing spark */}
-              <div className="relative">
-                <Bot className="w-5 h-5 text-[#bf6a4b] group-hover:scale-110 transition-transform duration-200" />
-                <Sparkles className="w-2.5 h-2.5 text-amber-400 absolute -top-1 -right-1 animate-pulse" />
-              </div>
+            {/* Floating 3D Robot Figure */}
+            <div className="relative group cursor-pointer flex flex-col items-center">
+              {/* Soft Ambient Radial Backlight Aura */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-gradient-to-tr from-cyan-500/25 via-[#bf6a4b]/20 to-emerald-500/20 blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
 
-              {/* Text label */}
-              <div className="text-left">
-                <div className="text-xs font-bold tracking-wide flex items-center gap-1.5 text-stone-100">
-                  Ask Mitesh&apos;s AI
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#bf6a4b]/20 text-[#e08967] border border-[#bf6a4b]/30 font-mono">
-                    Copilot
-                  </span>
-                </div>
-                <div className="text-[10px] text-stone-400">
-                  Projects • LLMs • Deduplication • Hire
-                </div>
-              </div>
-            </button>
+              {/* Floating Robot Body */}
+              <motion.div
+                animate={{
+                  y: [0, -10, 0],
+                  rotate: [0, 1.5, -1.5, 0]
+                }}
+                transition={{
+                  y: { repeat: Infinity, duration: 3.2, ease: 'easeInOut' },
+                  rotate: { repeat: Infinity, duration: 5, ease: 'easeInOut' }
+                }}
+                whileHover={{ scale: 1.08, rotate: 0 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => {
+                  setIsOpen(true);
+                  setTimeout(() => inputRef.current?.focus(), 250);
+                }}
+                className="relative z-10 w-24 h-28 sm:w-28 sm:h-32 flex items-center justify-center filter drop-shadow-[0_12px_24px_rgba(34,211,238,0.3)] transition-transform"
+              >
+                <Image
+                  src="/robot_avatar.png"
+                  alt="Mitesh's AI Robot"
+                  width={120}
+                  height={130}
+                  priority
+                  className="w-full h-full object-contain select-none pointer-events-auto"
+                />
+              </motion.div>
+
+              {/* Dynamic Contact Floor Shadow */}
+              <motion.div
+                animate={{
+                  scale: [1, 0.78, 1],
+                  opacity: [0.5, 0.22, 0.5]
+                }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 3.2,
+                  ease: 'easeInOut'
+                }}
+                className="w-16 h-3 rounded-full bg-stone-900/40 dark:bg-black/60 blur-[3px] -mt-1 pointer-events-none"
+              />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -289,19 +329,25 @@ export default function RecruiterCopilot() {
             className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[94vw] sm:w-[440px] max-h-[85vh] sm:h-[620px] flex flex-col rounded-2xl bg-[#fbf9f6] dark:bg-[#18120e] border border-stone-300 dark:border-stone-800 shadow-2xl overflow-hidden backdrop-blur-2xl overscroll-contain"
           >
             {/* --- TOP HEADER BAR --- */}
-            <div className="flex items-center justify-between px-4 py-3.5 bg-stone-100 dark:bg-[#120d0a] border-b border-stone-200 dark:border-stone-800">
+            <div className="flex items-center justify-between px-4 py-3 bg-stone-100 dark:bg-[#120d0a] border-b border-stone-200 dark:border-stone-800">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-[#bf6a4b]/15 border border-[#bf6a4b]/40 flex items-center justify-center text-[#bf6a4b]">
-                  <Bot className="w-4 h-4" />
+                <div className="relative w-9 h-9 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+                  <Image
+                    src="/robot_avatar.png"
+                    alt="Robot Avatar"
+                    width={36}
+                    height={36}
+                    className="w-full h-full object-cover scale-110 translate-y-0.5"
+                  />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-bold text-stone-900 dark:text-stone-100 tracking-tight">
-                      Mitesh&apos;s AI Copilot
+                      Mitesh&apos;s AI Assistant
                     </span>
-                    <span className="flex items-center gap-1 text-[10px] font-mono font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full border border-emerald-500/20">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Live
+                    <span className="flex items-center gap-1 text-[10px] font-mono font-medium text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 px-1.5 py-0.5 rounded-full border border-cyan-500/20">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse" />
+                      Live AI
                     </span>
                   </div>
                   <div className="text-[10.5px] text-stone-500 dark:text-stone-400">
@@ -378,8 +424,10 @@ export default function RecruiterCopilot() {
                         </>
                       ) : (
                         <>
-                          <Bot className="w-3 h-3 text-[#bf6a4b]" />
-                          <span>AI Copilot</span>
+                          <div className="relative w-3.5 h-3.5 rounded-full overflow-hidden shrink-0 border border-cyan-500/40">
+                            <Image src="/robot_avatar.png" alt="Robot" width={14} height={14} className="w-full h-full object-cover scale-110" />
+                          </div>
+                          <span className="font-medium text-stone-700 dark:text-stone-300">AI Assistant</span>
                           <span>•</span>
                           <span>{msg.timestamp}</span>
                           {msg.model && (
@@ -446,14 +494,14 @@ export default function RecruiterCopilot() {
               {/* Loading Indicator */}
               {isLoading && (
                 <div className="flex items-start gap-2">
-                  <div className="w-7 h-7 rounded-full bg-[#bf6a4b]/15 border border-[#bf6a4b]/30 flex items-center justify-center text-[#bf6a4b] shrink-0">
-                    <Bot className="w-3.5 h-3.5 animate-spin" />
+                  <div className="relative w-7 h-7 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center overflow-hidden shrink-0 shadow-xs animate-pulse">
+                    <Image src="/robot_avatar.png" alt="Robot" width={28} height={28} className="w-full h-full object-cover scale-110" />
                   </div>
                   <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl rounded-bl-xs px-4 py-3 shadow-xs">
                     <div className="flex items-center gap-1.5 text-stone-400 dark:text-stone-500">
-                      <span className="w-2 h-2 rounded-full bg-[#bf6a4b] animate-bounce [animation-delay:-0.3s]" />
-                      <span className="w-2 h-2 rounded-full bg-[#bf6a4b] animate-bounce [animation-delay:-0.15s]" />
-                      <span className="w-2 h-2 rounded-full bg-[#bf6a4b] animate-bounce" />
+                      <span className="w-2 h-2 rounded-full bg-cyan-500 animate-bounce [animation-delay:-0.3s]" />
+                      <span className="w-2 h-2 rounded-full bg-cyan-500 animate-bounce [animation-delay:-0.15s]" />
+                      <span className="w-2 h-2 rounded-full bg-cyan-500 animate-bounce" />
                       <span className="text-xs ml-1 text-stone-500 dark:text-stone-400">Analyzing portfolio data...</span>
                     </div>
                   </div>

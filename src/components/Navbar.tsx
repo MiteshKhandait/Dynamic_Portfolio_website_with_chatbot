@@ -86,10 +86,8 @@ export default function Navbar({ currentSection, onNavigate }: NavbarProps) {
 
           {/* Resume CTA (desktop) */}
           <a
-            href="/Mitesh_Khandait_Resume.pdf"
+            href="/api/resume"
             download="Mitesh_Khandait_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
             className="hidden sm:flex neon-button items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider bg-[#22150c] text-white dark:bg-white dark:text-[#18120e] hover:bg-[#1b4332] dark:hover:bg-[#e5ddd4] transition-colors shadow-sm cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />
@@ -175,10 +173,8 @@ export default function Navbar({ currentSection, onNavigate }: NavbarProps) {
 
               <div className="pt-3 border-t border-[#e2d5cb] dark:border-[#3d2b20]">
                 <a
-                  href="/Mitesh_Khandait_Resume.pdf"
+                  href="/api/resume"
                   download="Mitesh_Khandait_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-bold tracking-wider bg-[#22150c] text-white dark:bg-white dark:text-[#18120e] hover:bg-[#1b4332] transition-colors shadow-sm cursor-pointer"
                 >
                   <FileText className="w-3.5 h-3.5" />

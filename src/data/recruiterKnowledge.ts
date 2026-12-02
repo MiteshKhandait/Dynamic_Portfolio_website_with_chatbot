@@ -306,7 +306,7 @@ Mitesh is **actively looking for Data Scientist, AI/ML Engineer, and Data Engine
 3. **Government Platform Architecture:** Designed end-to-end data pipelines connecting multi-agency endpoints, schema validation, ingestion layers, and structured cataloging.`,
       actions: [
         { label: 'Read Full Experience Section', url: '#experience', type: 'internal' },
-        { label: 'Download Resume (PDF)', url: '/Mitesh_Khandait_Resume.pdf', type: 'external' }
+        { label: 'Download Resume (PDF)', url: '/api/resume', type: 'external' }
       ],
       suggestedQuestions: [
         "Tell me about the 319K Udyam Deduplication project",

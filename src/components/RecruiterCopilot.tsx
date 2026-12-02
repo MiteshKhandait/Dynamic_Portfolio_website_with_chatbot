@@ -1,22 +1,48 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles,
-  Bot,
   Send,
   X,
   RotateCcw,
   ExternalLink,
-  User,
   Copy,
   Check,
-  ChevronDown,
   Volume2
 } from 'lucide-react';
 import { STARTER_QUESTIONS, ActionLink } from '@/data/recruiterKnowledge';
+
+const Robot3DAvatar = dynamic(() => import('./Robot3DAvatar'), {
+  ssr: false,
+  loading: () => <div className="w-32 h-36 sm:w-36 sm:h-40" />,
+});
+
+/** Crisp vector icon matching the 3D hovering robot mascot for compact chat badges */
+function MiniRobotIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+      {/* Top cap */}
+      <rect x="24" y="6" width="16" height="6" rx="3" fill="#DCE3EE" />
+      {/* Ear cups */}
+      <rect x="6" y="21" width="7" height="14" rx="3.5" fill="#DCE3EE" />
+      <rect x="51" y="21" width="7" height="14" rx="3.5" fill="#DCE3EE" />
+      {/* Helmet shell */}
+      <rect x="10" y="10" width="44" height="32" rx="13" fill="#F4F7FC" stroke="#CFD7E5" strokeWidth="1.5" />
+      {/* Visor */}
+      <rect x="15" y="15" width="34" height="22" rx="8" fill="#071929" />
+      {/* Glowing happy cyan crescent eyes */}
+      <path d="M21 26.5C21 23 27 23 27 26.5C25 25.5 23 25.5 21 26.5Z" fill="#54F4FF" />
+      <path d="M37 26.5C37 23 43 23 43 26.5C41 25.5 39 25.5 37 26.5Z" fill="#54F4FF" />
+      {/* Glowing cyan smile */}
+      <path d="M28.5 30.5H35.5C35.5 33 33.8 34.5 32 34.5C30.2 34.5 28.5 33 28.5 30.5Z" fill="#54F4FF" />
+      {/* Torso */}
+      <path d="M20 44C20 42 44 42 44 44C44 52 38 59 32 59C26 59 20 52 20 44Z" fill="#EDF1F8" stroke="#CFD7E5" strokeWidth="1.2" />
+    </svg>
+  );
+}
 
 interface Message {
   id: string;
@@ -318,7 +344,7 @@ export default function RecruiterCopilot() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.6, y: 30 }}
             transition={{ type: 'spring', damping: 22, stiffness: 300 }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end select-none"
+            className="fixed bottom-3 right-4 sm:bottom-5 sm:right-6 z-40 flex flex-col items-end select-none"
           >
             {/* Interactive Speech Bubble */}
             <motion.button
@@ -333,14 +359,14 @@ export default function RecruiterCopilot() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               aria-label="Ask Mitesh's AI Assistant"
-              className="group mb-2 mr-3 px-3.5 py-1.5 rounded-2xl bg-white/95 dark:bg-[#18120e]/95 text-stone-800 dark:text-stone-100 border border-stone-200 dark:border-stone-700 shadow-xl backdrop-blur-md cursor-pointer flex items-center gap-2 relative before:content-[''] before:absolute before:-bottom-1.5 before:right-8 before:w-3 before:h-3 before:bg-white dark:before:bg-[#18120e] before:rotate-45 before:border-r before:border-b before:border-stone-200 dark:before:border-stone-700"
+              className="group mb-0.5 mr-3 px-3.5 py-1.5 rounded-2xl bg-white/95 dark:bg-[#18120e]/95 text-stone-800 dark:text-stone-100 border border-stone-200 dark:border-stone-700 shadow-xl backdrop-blur-md cursor-pointer flex items-center gap-2 relative before:content-[''] before:absolute before:-bottom-1.5 before:right-8 before:w-3 before:h-3 before:bg-white dark:before:bg-[#18120e] before:rotate-45 before:border-r before:border-b before:border-stone-200 dark:before:border-stone-700"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
               </span>
               <span className="text-xs font-bold tracking-tight text-stone-900 dark:text-stone-100 group-hover:text-[#bf6a4b] transition-colors">
-                Hi! I&apos;m Mitesh&apos;s AI 🤖
+                Hi! I&apos;m Mitesh&apos;s AI
               </span>
               <span className="flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-mono font-semibold">
                 <Volume2 className="w-2.5 h-2.5" />
@@ -348,52 +374,32 @@ export default function RecruiterCopilot() {
               </span>
             </motion.button>
 
-            {/* Floating 3D Robot Figure */}
-            <div className="relative group cursor-pointer flex flex-col items-center">
+            {/* Real-Time Interactive 3D Robot Canvas */}
+            <div className="relative group flex flex-col items-center">
               {/* Soft Ambient Radial Backlight Aura */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full bg-gradient-to-tr from-cyan-500/30 via-[#bf6a4b]/20 to-emerald-500/25 blur-2xl pointer-events-none group-hover:scale-130 transition-transform duration-500" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-gradient-to-tr from-cyan-500/25 via-[#bf6a4b]/15 to-emerald-500/20 blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
 
-              {/* Floating Robot Body */}
-              <motion.div
-                animate={{
-                  y: [0, -10, 0],
-                  rotate: [0, 1.2, -1.2, 0]
-                }}
-                transition={{
-                  y: { repeat: Infinity, duration: 3.2, ease: 'easeInOut' },
-                  rotate: { repeat: Infinity, duration: 5, ease: 'easeInOut' }
-                }}
-                whileHover={{ scale: 1.08, rotate: 0 }}
-                whileTap={{ scale: 0.95 }}
+              <Robot3DAvatar
                 onClick={() => {
                   playBlimpSound();
                   setIsOpen(true);
                   setTimeout(() => inputRef.current?.focus(), 250);
                 }}
-                className="relative z-10 w-24 sm:w-32 h-auto flex items-center justify-center filter drop-shadow-[0_16px_30px_rgba(34,211,238,0.35)] transition-transform"
-              >
-                <Image
-                  src="/robot_avatar.png"
-                  alt="Mitesh's AI Robot"
-                  width={447}
-                  height={846}
-                  priority
-                  className="w-full h-auto object-contain select-none pointer-events-auto"
-                />
-              </motion.div>
+                className="relative z-10 w-28 h-32 sm:w-32 sm:h-36 transition-transform duration-300 group-hover:scale-105 active:scale-95"
+              />
 
               {/* Dynamic Contact Floor Shadow */}
               <motion.div
                 animate={{
-                  scale: [1, 0.75, 1],
-                  opacity: [0.55, 0.22, 0.55]
+                  scale: [1, 0.78, 1],
+                  opacity: [0.45, 0.2, 0.45]
                 }}
                 transition={{
                   repeat: Infinity,
-                  duration: 3.2,
+                  duration: 2.85,
                   ease: 'easeInOut'
                 }}
-                className="w-20 sm:w-24 h-3.5 rounded-full bg-stone-900/40 dark:bg-black/60 blur-[4px] -mt-2 pointer-events-none"
+                className="w-16 sm:w-20 h-3 rounded-full bg-stone-900/35 dark:bg-black/65 blur-[4px] -mt-3 pointer-events-none"
               />
             </div>
           </motion.div>
@@ -415,14 +421,8 @@ export default function RecruiterCopilot() {
             {/* --- TOP HEADER BAR --- */}
             <div className="flex items-center justify-between px-4 py-3 bg-stone-100 dark:bg-[#120d0a] border-b border-stone-200 dark:border-stone-800">
               <div className="flex items-center gap-3">
-                <div className="relative w-9 h-9 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
-                  <Image
-                    src="/robot_avatar.png"
-                    alt="Robot Avatar"
-                    width={36}
-                    height={36}
-                    className="w-full h-full object-cover scale-110 translate-y-0.5"
-                  />
+                <div className="relative w-9 h-9 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center overflow-hidden shrink-0 shadow-inner p-1">
+                  <MiniRobotIcon className="w-full h-full" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
@@ -508,8 +508,8 @@ export default function RecruiterCopilot() {
                         </>
                       ) : (
                         <>
-                          <div className="relative w-3.5 h-3.5 rounded-full overflow-hidden shrink-0 border border-cyan-500/40">
-                            <Image src="/robot_avatar.png" alt="Robot" width={14} height={14} className="w-full h-full object-cover scale-110" />
+                          <div className="relative w-4 h-4 rounded-full overflow-hidden shrink-0 border border-cyan-500/40 bg-cyan-500/10 flex items-center justify-center p-[1px]">
+                            <MiniRobotIcon className="w-full h-full" />
                           </div>
                           <span className="font-medium text-stone-700 dark:text-stone-300">AI Assistant</span>
                           <span>•</span>
@@ -578,8 +578,8 @@ export default function RecruiterCopilot() {
               {/* Loading Indicator */}
               {isLoading && (
                 <div className="flex items-start gap-2">
-                  <div className="relative w-7 h-7 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center overflow-hidden shrink-0 shadow-xs animate-pulse">
-                    <Image src="/robot_avatar.png" alt="Robot" width={28} height={28} className="w-full h-full object-cover scale-110" />
+                  <div className="relative w-7 h-7 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center overflow-hidden shrink-0 shadow-xs animate-pulse p-1">
+                    <MiniRobotIcon className="w-full h-full" />
                   </div>
                   <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl rounded-bl-xs px-4 py-3 shadow-xs">
                     <div className="flex items-center gap-1.5 text-stone-400 dark:text-stone-500">

@@ -285,18 +285,17 @@ export default function Robot3DAvatar({ onClick, className = '' }: Robot3DAvatar
     const visorMat = new THREE.MeshPhysicalMaterial({
       map: visorTex,
       color: 0xffffff,
-      roughness: 0.10,
-      metalness: 0.08,
-      clearcoat: 0.35,
-      clearcoatRoughness: 0.10,
-      envMapIntensity: 0.22,
+      roughness: 0.78,
+      metalness: 0.0,
+      clearcoat: 0.0,
+      envMapIntensity: 0.04,
     });
 
     const cyanFaceMat = new THREE.MeshStandardMaterial({
-      color: 0x52f4ff,
-      emissive: 0x1ee3ff,
-      emissiveIntensity: 1.55,
-      roughness: 0.15,
+      color: 0x3ef2ff,
+      emissive: 0x0ee5ff,
+      emissiveIntensity: 1.05,
+      roughness: 0.25,
       metalness: 0.0,
     });
 
@@ -324,7 +323,7 @@ export default function Robot3DAvatar({ onClick, className = '' }: Robot3DAvatar
     const glowSpriteMat = new THREE.SpriteMaterial({
       map: glowTex,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.24,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -517,7 +516,7 @@ export default function Robot3DAvatar({ onClick, className = '' }: Robot3DAvatar
       robotRoot.rotation.y += (targetRootRotY - robotRoot.rotation.y) * 0.05;
 
       // Emissive intensity boost on hover
-      const targetEmissive = isHoveredRef.current ? 1.95 : 1.45;
+      const targetEmissive = isHoveredRef.current ? 1.35 : 1.05;
       cyanFaceMat.emissiveIntensity += (targetEmissive - cyanFaceMat.emissiveIntensity) * 0.12;
 
       // Periodic natural eye blink

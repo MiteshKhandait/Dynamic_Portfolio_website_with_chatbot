@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="mkGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#52b788" />
+      <stop offset="55%" stop-color="#2d6a4f" />
+      <stop offset="100%" stop-color="#d9886c" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#mkGrad)" />
+  <rect x="5" y="5" width="54" height="54" rx="13" fill="#18120e" />
+  <text
+    x="32"
+    y="40.5"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="25"
+    font-weight="700"
+    letter-spacing="1"
+  >MK</text>
+</svg>

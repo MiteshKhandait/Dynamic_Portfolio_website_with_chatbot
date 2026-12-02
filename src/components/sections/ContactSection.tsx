@@ -217,7 +217,7 @@ export default function ContactSection() {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Alex Morgan / TechCorp"
+                      placeholder="e.g. Priya Sharma / TechCorp"
                       className="w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border border-[#d6c7bc] dark:border-[#3d2b20] text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#8a7263] focus:outline-none focus:border-[#1b4332] dark:focus:border-[#52b788] focus:bg-white dark:focus:bg-[#18120e] dark:focus:text-[#fdfbf7] transition-colors font-sans font-medium"
                     />
                   </div>
@@ -241,7 +241,7 @@ export default function ContactSection() {
                         if (!emailTouched) setEmailTouched(true);
                       }}
                       onBlur={() => setEmailTouched(true)}
-                      placeholder="e.g. alex@company.com"
+                      placeholder="e.g. priya@company.com"
                       required
                       className={`w-full px-4 py-2.5 rounded-xl bg-[#fcfbf9] dark:bg-[#18120e] border text-sm text-[#22150c] dark:text-[#fdfbf7] placeholder:text-[#998375] dark:placeholder:text-[#8a7263] focus:outline-none focus:bg-white dark:focus:bg-[#18120e] dark:focus:text-[#fdfbf7] transition-colors font-sans font-medium ${
                         showEmailError

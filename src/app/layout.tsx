@@ -16,9 +16,38 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Vance — AI Engineer & Data Scientist | Interactive Portfolio",
-  description: "Interactive portfolio of an AI Engineer & Data Scientist. Featuring high-throughput LLM multi-agent systems, edge computer vision, and distributed MLOps.",
-  keywords: ["AI Engineer", "Data Scientist", "Machine Learning", "LLM", "PyTorch", "MLOps", "Computer Vision", "Portfolio"],
+  metadataBase: new URL("https://miteshk-portfolio.vercel.app"),
+  title: "Mitesh Khandait - Data Scientist",
+  description:
+    "Interactive portfolio of Mitesh Khandait, Data Scientist & AI Engineer. Featuring autonomous LLM agent systems (Qwen3 8B), 319K+ enterprise deduplication pipelines, predictive ML models, and Ruby-chan 3D AI copilot.",
+  keywords: [
+    "Mitesh Khandait",
+    "Data Scientist",
+    "AI Engineer",
+    "Machine Learning",
+    "LLM",
+    "AI Agents",
+    "Qwen3",
+    "Data Engineering",
+    "MLOps",
+    "Portfolio",
+  ],
+  authors: [{ name: "Mitesh Khandait", url: "https://miteshk-portfolio.vercel.app" }],
+  creator: "Mitesh Khandait",
+  openGraph: {
+    type: "website",
+    url: "https://miteshk-portfolio.vercel.app",
+    siteName: "Mitesh Khandait Portfolio",
+    title: "Mitesh Khandait - Data Scientist",
+    description:
+      "Interactive portfolio of Mitesh Khandait, Data Scientist & AI Engineer — autonomous LLM agent systems, 319K+ enterprise deduplication pipelines, predictive ML models, and Ruby-chan 3D AI copilot.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mitesh Khandait - Data Scientist",
+    description:
+      "Interactive portfolio of Mitesh Khandait, Data Scientist & AI Engineer — autonomous LLM agent systems, 319K+ enterprise deduplication pipelines, and Ruby-chan 3D AI copilot.",
+  },
 };
 
 export default function RootLayout({

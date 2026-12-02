@@ -32,7 +32,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-          className="relative w-full max-w-3xl rounded-3xl border border-[#d6c7bc] dark:border-[#3d2b20] bg-white dark:bg-[#231a14] shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
+          data-lenis-prevent
+          onWheel={(e) => e.stopPropagation()}
+          className="relative w-full max-w-3xl rounded-3xl border border-[#d6c7bc] dark:border-[#3d2b20] bg-white dark:bg-[#231a14] shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col overscroll-contain"
         >
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-[#e2d5cb] dark:border-[#3d2b20] bg-[#fbf9f6] dark:bg-[#18120e]">
@@ -53,7 +55,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           {/* Modal Body */}
-          <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+          <div
+            data-lenis-prevent
+            onWheel={(e) => e.stopPropagation()}
+            className="p-6 sm:p-8 overflow-y-auto space-y-6 overscroll-contain"
+          >
             {/* Tagline & Overview */}
             <div>
               <h4 className="text-xs font-mono text-[#685346] dark:text-[#b5a89c] uppercase tracking-widest mb-2 font-bold">

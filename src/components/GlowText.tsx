@@ -24,18 +24,50 @@ export function GlowWord({ children, className = '' }: GlowWordProps) {
   );
 }
 
+/** Renders a word in typographic small caps: larger initial capital followed by smaller uppercase letters */
+export function SmallCapsWord({ word }: { word: string }) {
+  if (!word) return null;
+  if (!/[a-zA-Z]/.test(word[0])) {
+    return <>{word.toUpperCase()}</>;
+  }
+  const firstChar = word[0].toUpperCase();
+  const restChars = word.slice(1).toUpperCase();
+  return (
+    <>
+      <span>{firstChar}</span>
+      {restChars && <span className="text-[0.72em]">{restChars}</span>}
+    </>
+  );
+}
+
+/** Renders a multi-word phrase in typographic small caps cleanly without breaking gradient text clipping */
+export function SmallCapsText({ text }: { text: string }) {
+  const words = text.split(' ');
+  return (
+    <>
+      {words.map((word, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && ' '}
+          <SmallCapsWord word={word} />
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
+
 interface GlowTextProps {
   text: string;
   className?: string;
+  smallCaps?: boolean;
 }
 
-export default function GlowText({ text, className = '' }: GlowTextProps) {
+export default function GlowText({ text, className = '', smallCaps = false }: GlowTextProps) {
   const words = text.split(' ');
 
   return (
     <span className={`inline-flex flex-wrap gap-x-2.5 ${className}`}>
       {words.map((word, i) => (
-        <GlowWord key={i}>{word}</GlowWord>
+        <GlowWord key={i}>{smallCaps ? <SmallCapsWord word={word} /> : word}</GlowWord>
       ))}
     </span>
   );

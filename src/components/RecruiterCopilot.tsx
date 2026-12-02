@@ -14,23 +14,31 @@ import {
   Volume2
 } from 'lucide-react';
 import { STARTER_QUESTIONS, ActionLink } from '@/data/recruiterKnowledge';
+import { useTheme } from '@/context/ThemeContext';
 
 const Robot3DAvatar = dynamic(() => import('./Robot3DAvatar'), {
   ssr: false,
-  loading: () => <div className="w-32 h-36 sm:w-36 sm:h-40" />,
+  loading: () => <div className="w-28 h-32 sm:w-32 sm:h-36" />,
 });
 
 /** Crisp vector icon matching the 3D hovering robot mascot for compact chat badges */
 function MiniRobotIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+  const bodyFill = isLight ? '#F9A1B0' : '#F4F7FC';
+  const torsoFill = isLight ? '#F9A1B0' : '#EDF1F8';
+  const accentFill = isLight ? '#E37D8F' : '#DCE3EE';
+  const strokeColor = isLight ? '#C86D7E' : '#CFD7E5';
+
   return (
     <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
       {/* Top cap */}
-      <rect x="24" y="6" width="16" height="6" rx="3" fill="#DCE3EE" />
+      <rect x="24" y="6" width="16" height="6" rx="3" fill={accentFill} />
       {/* Ear cups */}
-      <rect x="6" y="21" width="7" height="14" rx="3.5" fill="#DCE3EE" />
-      <rect x="51" y="21" width="7" height="14" rx="3.5" fill="#DCE3EE" />
+      <rect x="6" y="21" width="7" height="14" rx="3.5" fill={accentFill} />
+      <rect x="51" y="21" width="7" height="14" rx="3.5" fill={accentFill} />
       {/* Helmet shell */}
-      <rect x="10" y="10" width="44" height="32" rx="13" fill="#F4F7FC" stroke="#CFD7E5" strokeWidth="1.5" />
+      <rect x="10" y="10" width="44" height="32" rx="13" fill={bodyFill} stroke={strokeColor} strokeWidth="1.5" />
       {/* Visor */}
       <rect x="15" y="15" width="34" height="22" rx="8" fill="#071929" />
       {/* Glowing happy cyan crescent eyes */}
@@ -39,7 +47,7 @@ function MiniRobotIcon({ className = 'w-5 h-5' }: { className?: string }) {
       {/* Glowing cyan smile */}
       <path d="M28.5 30.5H35.5C35.5 33 33.8 34.5 32 34.5C30.2 34.5 28.5 33 28.5 30.5Z" fill="#54F4FF" />
       {/* Torso */}
-      <path d="M20 44C20 42 44 42 44 44C44 52 38 59 32 59C26 59 20 52 20 44Z" fill="#EDF1F8" stroke="#CFD7E5" strokeWidth="1.2" />
+      <path d="M20 44C20 42 44 42 44 44C44 52 38 59 32 59C26 59 20 52 20 44Z" fill={torsoFill} stroke={strokeColor} strokeWidth="1.2" />
     </svg>
   );
 }
@@ -377,7 +385,7 @@ export default function RecruiterCopilot() {
             {/* Real-Time Interactive 3D Robot Canvas */}
             <div className="relative group flex flex-col items-center">
               {/* Soft Ambient Radial Backlight Aura */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-gradient-to-tr from-cyan-500/25 via-[#bf6a4b]/15 to-emerald-500/20 blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-gradient-to-tr from-[#F9A1B0]/35 via-rose-300/20 to-cyan-500/15 dark:from-cyan-500/25 dark:via-[#bf6a4b]/15 dark:to-emerald-500/20 blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
 
               <Robot3DAvatar
                 onClick={() => {

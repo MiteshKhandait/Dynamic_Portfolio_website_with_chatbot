@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { PROJECTS } from '@/data/portfolioData';
 import { Project } from '@/types/portfolio';
@@ -12,6 +12,18 @@ import ProjectModal from '../ProjectModal';
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
+  useEffect(() => {
+    const handleInspect = (e: Event) => {
+      const detail = (e as CustomEvent<{ projectId?: string }>).detail;
+      if (!detail?.projectId) return;
+      const found = PROJECTS.find((p) => p.id === detail.projectId);
+      if (found) setSelectedProject(found);
+    };
+
+    window.addEventListener('inspect-project', handleInspect);
+    return () => window.removeEventListener('inspect-project', handleInspect);
+  }, []);
+
   return (
     <section
       id="projects"
@@ -22,7 +34,7 @@ export default function ProjectsSection() {
         <div className="mb-4 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d6c7bc] dark:border-[#3d2b20] bg-white/95 dark:bg-[#231a14]/90 backdrop-blur-md shadow-sm">
           <Sparkles className="w-3.5 h-3.5 text-[#1b4332] dark:text-[#52b788]" />
           <span className="text-[11px] font-mono tracking-widest text-[#1b4332] dark:text-[#52b788] font-bold">
-            03 // SELECTED SYSTEMS & BENCHMARKS
+            PROJECTS
           </span>
         </div>
 

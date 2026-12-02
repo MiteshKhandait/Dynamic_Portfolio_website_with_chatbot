@@ -2,21 +2,36 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { PERSONAL_INFO } from '@/data/portfolioData';
-import { ArrowRight, Terminal, Sparkles, Layers, ChevronDown } from 'lucide-react';
-import GlowText from '../GlowText';
+import { PROJECTS, TECH_SKILLS } from '@/data/portfolioData';
+import { ArrowRight, Terminal, Layers, ChevronDown } from 'lucide-react';
+import GlowText, { SmallCapsText } from '../GlowText';
 
 interface HeroSectionProps {
   onNavigate: (index: number) => void;
 }
 
+function getProjectEmoji(category: string): string {
+  const normalized = category.toLowerCase();
+  if (normalized.includes('llm') || normalized.includes('genai') || normalized.includes('ai')) {
+    return '🤖';
+  }
+  if (normalized.includes('data') || normalized.includes('engineering') || normalized.includes('pipeline')) {
+    return '⚡';
+  }
+  if (normalized.includes('predictive') || normalized.includes('machine learning') || normalized.includes('ml')) {
+    return '📈';
+  }
+  return '🚀';
+}
+
 export default function HeroSection({ onNavigate }: HeroSectionProps) {
-  const promptPills = [
-    { label: '🤖 Agentic LLM Document Intelligence (Qwen3 8B)', targetIndex: 3 },
-    { label: '⚡ 319K+ Udyam Enterprise Deduplication Pipeline', targetIndex: 3 },
-    { label: '📈 Customer Churn Prediction & Retention Model', targetIndex: 3 },
-    { label: '🛠️ Inspect 36-Skill Technical Stack', targetIndex: 2 },
-  ];
+  const handleInspectProject = (projectId: string) => {
+    onNavigate(3);
+    // Dispatch event so ProjectsSection opens the matching project modal directly
+    setTimeout(() => {
+      window.dispatchEvent(new CustomEvent('inspect-project', { detail: { projectId } }));
+    }, 450);
+  };
 
   return (
     <section
@@ -27,39 +42,49 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-4xl mx-auto flex flex-col items-center z-10"
+        className="max-w-5xl mx-auto flex flex-col items-center z-10"
       >
-        {/* Hero Title with Word-by-Word Neon Glow & 100% Crisp Sharpness */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.12] mb-4 sm:mb-5">
-          <GlowText text="Engineering Rigorous" /> <br />
+        {/* Hero Title in Small Caps (Larger First Letter per Word, No Trailing Period) */}
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-4 sm:mb-5">
+          <GlowText text="Engineering Rigorous" smallCaps /> <br />
           <span className="bg-gradient-to-r from-[#1b4332] via-[#2d6a4f] to-[#bf6a4b] dark:from-[#52b788] dark:via-[#40916c] dark:to-[#d9886c] bg-clip-text text-transparent">
-            AI & Data Science
+            <SmallCapsText text="Artificial Intelligence &" />
           </span>{' '}
-          <GlowText text="Systems." />
+          <br className="hidden sm:inline" />
+          <span className="bg-gradient-to-r from-[#1b4332] via-[#2d6a4f] to-[#bf6a4b] dark:from-[#52b788] dark:via-[#40916c] dark:to-[#d9886c] bg-clip-text text-transparent">
+            <SmallCapsText text="Data Science" />
+          </span>{' '}
+          <GlowText text="Systems" smallCaps />
         </h1>
 
         {/* Quirky & Funny Narrative Subtitle */}
         <p className="max-w-2xl text-sm sm:text-base md:text-lg text-[#3e2d23] dark:text-[#e5ddd4] font-medium leading-relaxed mb-6">
-          I turn messy real-world data into cold, hard logic, babysit autonomous LLMs so they don't hallucinate crazy answers, and deduplicate hundreds of thousands of records so humans don't have to suffer in Excel. Powered by Python, statistics, and dangerous quantities of caffeine.
+          I turn messy real-world data into cold, hard logic, babysit autonomous LLMs so they don&apos;t hallucinate crazy answers, and deduplicate hundreds of thousands of records so humans don&apos;t have to suffer in Excel. Powered by Python, statistics, and dangerous quantities of caffeine.
         </p>
 
-        {/* Interactive Recruiter / Visitor Question Pills */}
-        <div className="w-full max-w-2xl mb-8 flex flex-col items-center">
+        {/* Dynamic Interactive Explorer synced with Featured Engineering Projects & Tech Stack */}
+        <div className="w-full max-w-3xl mb-8 flex flex-col items-center">
           <div className="text-xs font-mono uppercase tracking-widest text-[#685346] dark:text-[#b5a89c] mb-2.5 flex items-center gap-1.5 font-bold">
             <Terminal className="w-3.5 h-3.5 text-[#1b4332] dark:text-[#52b788]" />
             <span>Interactive Explorer // Click to inspect</span>
           </div>
 
           <div className="flex flex-wrap justify-center gap-2">
-            {promptPills.map((pill, i) => (
+            {PROJECTS.map((project) => (
               <button
-                key={i}
-                onClick={() => onNavigate(pill.targetIndex)}
+                key={project.id}
+                onClick={() => handleInspectProject(project.id)}
                 className="neon-button px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-[#22150c] dark:text-[#fdfbf7] bg-white dark:bg-[#231a14] border border-[#d6c7bc] dark:border-[#3d2b20] hover:border-[#1b4332] dark:hover:border-[#52b788] hover:text-[#1b4332] dark:hover:text-[#52b788] transition-all cursor-pointer shadow-sm"
               >
-                {pill.label}
+                {getProjectEmoji(project.category)} {project.title}
               </button>
             ))}
+            <button
+              onClick={() => onNavigate(2)}
+              className="neon-button px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-[#22150c] dark:text-[#fdfbf7] bg-white dark:bg-[#231a14] border border-[#d6c7bc] dark:border-[#3d2b20] hover:border-[#1b4332] dark:hover:border-[#52b788] hover:text-[#1b4332] dark:hover:text-[#52b788] transition-all cursor-pointer shadow-sm"
+            >
+              🛠️ Inspect {TECH_SKILLS.length}-Skill Technical Stack
+            </button>
           </div>
         </div>
 

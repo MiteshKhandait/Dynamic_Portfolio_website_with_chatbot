@@ -34,50 +34,37 @@ export const PERSONAL_INFO = {
   ]
 };
 
-// 36 Skills structured in 4 Stepped Amphitheater Tiers (12, 10, 8, 6)
+// 23 Skills structured in 4 Stepped Amphitheater Tiers (9, 5, 5, 4)
 export const TECH_SKILLS: TechSkill[] = [
-  // --- TIER 1: Foundations, Core Languages & Essential Data Tools (12 items) ---
-  { id: 'python', name: 'Python', category: 'languages', tier: 1, level: 'Expert', description: 'Pandas, NumPy, Scikit-Learn, Pydantic, FastAPI, Ollama, Scripting' },
+  // --- TIER 1: Foundations, Core Languages & Essential Data Tools (9 items) ---
+  { id: 'python', name: 'Python', category: 'languages', tier: 1, level: 'Expert', description: 'Pandas, NumPy, Scikit-Learn, FastAPI, Ollama, Scripting' },
   { id: 'sql', name: 'SQL', category: 'data-eng', tier: 1, level: 'Expert', description: 'Complex queries, Joins, Aggregations, Schema design, Data manipulation' },
   { id: 'java', name: 'JAVA', category: 'languages', tier: 1, level: 'Advanced', description: 'Core OOP, Data structures, Algorithm implementation, Memory models' },
   { id: 'pandas', name: 'Pandas', category: 'data-eng', tier: 1, level: 'Expert', description: 'EDA, Data deduplication, Schema normalization, Dataframe wrangling' },
   { id: 'numpy', name: 'NumPy', category: 'data-eng', tier: 1, level: 'Expert', description: 'Vectorized computing, Array manipulation, Numeric filtering & metrics' },
   { id: 'git', name: 'Git', category: 'mlops-cloud', tier: 1, level: 'Expert', description: 'Version control, Atomic commits, Branching workflows, GitHub collaboration' },
   { id: 'vscode', name: 'VS Code', category: 'mlops-cloud', tier: 1, level: 'Expert', description: 'Primary IDE, Virtual environment configuration, Python debugging' },
-  { id: 'linux', name: 'Linux / Ubuntu', category: 'mlops-cloud', tier: 1, level: 'Advanced', description: 'Ubuntu VM, Shell scripting, Headless environments, Package management' },
+  { id: 'linux', name: 'Linux / Ubuntu', category: 'mlops-cloud', tier: 1, level: 'Advanced', description: 'Shell scripting, Headless environments, Package management' },
   { id: 'fastapi', name: 'FastAPI', category: 'mlops-cloud', tier: 1, level: 'Advanced', description: 'RESTful API architectures, Data platform connectors, Endpoint design' },
-  { id: 'pydantic', name: 'Pydantic', category: 'data-eng', tier: 1, level: 'Expert', description: 'Data schema validation, AgentState structuring, Output deterministic parsing' },
-  { id: 'jupyter', name: 'Jupyter', category: 'data-eng', tier: 1, level: 'Expert', description: 'Exploratory data analysis, Model experimentation, Visual diagnostics' },
-  { id: 'colab', name: 'Google Colab', category: 'mlops-cloud', tier: 1, level: 'Advanced', description: 'Cloud GPU model prototyping, Rapid notebook experimentation' },
 
-  // --- TIER 2: Machine Learning, Modeling & Evaluation (10 items) ---
-  { id: 'scikitlearn', name: 'Scikit-Learn', category: 'ml-dl', tier: 2, level: 'Expert', description: 'RandomForestClassifier, Hyperparameter tuning, Cross-validation pipelines' },
-  { id: 'randomforest', name: 'Random Forest', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Ensemble decision trees, Gini impurity, Feature importance analysis' },
-  { id: 'supervised', name: 'Supervised Learning', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Classification, Regression, Churn prediction, Cross-validation' },
-  { id: 'unsupervised', name: 'Unsupervised Learning', category: 'ml-dl', tier: 2, level: 'Advanced', description: 'Clustering, Customer segmentation, Pattern anomaly detection' },
-  { id: 'feature-eng', name: 'Feature Eng.', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Encoding, Scaling, Target leakage avoidance, Behavioral indicators' },
-  { id: 'crossval', name: 'Cross-Validation', category: 'ml-dl', tier: 2, level: 'Expert', description: 'K-Fold stratified splits, Overfitting prevention, Model generalization' },
+  // --- TIER 2: Machine Learning, Modeling & Evaluation (5 items) ---
+  { id: 'scikitlearn', name: 'Scikit-Learn', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Classification, Hyperparameter tuning, Modeling pipelines' },
   { id: 'seaborn', name: 'Seaborn', category: 'data-eng', tier: 2, level: 'Expert', description: 'Correlation matrices, Factor plots, Statistical relationship heatmaps' },
   { id: 'matplotlib', name: 'Matplotlib', category: 'data-eng', tier: 2, level: 'Expert', description: 'Custom visualization pipelines, ROC curves, Multi-plot diagnostics' },
   { id: 'eda', name: 'EDA & Stats', category: 'ml-dl', tier: 2, level: 'Expert', description: 'Distribution analysis, Outlier detection, Statistical significance testing' },
   { id: 'dataquality', name: 'Data Quality', category: 'data-eng', tier: 2, level: 'Expert', description: 'YAML-driven validation rules, Sequential pattern removal, Audit logging' },
 
-  // --- TIER 3: Agentic GenAI, LLMs & Databases (8 items) ---
+  // --- TIER 3: Agentic GenAI, LLMs & Databases (5 items) ---
   { id: 'ollama', name: 'Ollama', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Local LLM execution, Model orchestration, Low-latency inference' },
   { id: 'qwen', name: 'Qwen3 8B', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Document extraction backbone, Reasoning loops, Natural language parsing' },
   { id: 'agents', name: 'AI Agents', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Autonomous tool selection, Multi-step execution, Dynamic task routing' },
-  { id: 'toolcalling', name: 'Tool Calling', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Function calling orchestration, Structured schema dispatch, Error recovery' },
-  { id: 'docqa', name: 'Document Q&A', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Multi-format document parsing (PDF, DOCX, TXT), Segment indexing' },
-  { id: 'provenance', name: 'Evidence Citing', category: 'genai-llm', tier: 3, level: 'Advanced', description: 'Source verification, Page/paragraph mapping, Hallucination mitigation' },
   { id: 'postgresql', name: 'PostgreSQL', category: 'data-eng', tier: 3, level: 'Advanced', description: 'Relational databases, Enterprise schema design, Structured storage' },
   { id: 'mongodb', name: 'MongoDB', category: 'data-eng', tier: 3, level: 'Advanced', description: 'Document storage, Flexible BSON schemas, Aggregation pipelines' },
 
-  // --- TIER 4: Data Governance, Architecture & Deduplication (6 items) ---
+  // --- TIER 4: Data Governance, Architecture & Deduplication (4 items) ---
   { id: 'dedup', name: 'Data Dedup', category: 'data-eng', tier: 4, level: 'Expert', description: 'Weighted scoring matching across 6 enterprise fields on 319K+ records' },
-  { id: 'kanonymity', name: 'k-Anonymity', category: 'data-eng', tier: 4, level: 'Advanced', description: 'Privacy-preserving data sharing, Pseudonymization, De-identification' },
   { id: 'governance', name: 'Data Governance', category: 'data-eng', tier: 4, level: 'Advanced', description: 'State Data Authority standards, Metadata cataloging, Interoperability' },
   { id: 'apis', name: 'API Architecture', category: 'mlops-cloud', tier: 4, level: 'Advanced', description: 'Data flow connectors, Ingestion pipelines, Structured data access' },
-  { id: 'vm', name: 'Ubuntu VM', category: 'mlops-cloud', tier: 4, level: 'Advanced', description: 'Isolated execution environments, Reproducible computational pipelines' },
   { id: 'docker', name: 'Docker', category: 'mlops-cloud', tier: 4, level: 'Proficient', description: 'Containerized data pipelines, Reproducible runtime environments' },
 ];
 

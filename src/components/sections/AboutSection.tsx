@@ -38,8 +38,8 @@ export default function AboutSection() {
       <div className="max-w-5xl mx-auto flex flex-col items-center text-center z-10">
         {/* Chapter Header */}
         <div className="mb-4 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d6c7bc] dark:border-[#3d2b20] bg-white/95 dark:bg-[#231a14]/90 backdrop-blur-md shadow-sm">
-          <span className="text-[11px] font-mono tracking-widest text-[#1b4332] dark:text-[#52b788] font-bold">
-            02 // PHILOSOPHY & CORE DOMAINS
+          <span className="text-[11px] font-mono tracking-wider text-[#1b4332] dark:text-[#52b788] font-bold">
+            A little info about us Data Scientists
           </span>
         </div>
 

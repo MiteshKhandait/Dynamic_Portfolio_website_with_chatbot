@@ -4,11 +4,27 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { useTheme } from '@/context/ThemeContext';
 
 interface Robot3DAvatarProps {
   onClick?: () => void;
   className?: string;
 }
+
+const ROBOT_THEME_PALETTES = {
+  dark: {
+    body: 0xf4f7fc,
+    accent: 0xd0dae8,
+    neck: 0xb6c1d2,
+    torsoTint: 0xf5f8fd,
+  },
+  light: {
+    body: 0xf9a1b0,
+    accent: 0xe37d8f,
+    neck: 0xc26979,
+    torsoTint: 0xf9a1b0,
+  },
+} as const;
 
 /**
  * Generates a subtle radial navy-obsidian vignette texture for the front visor glass
@@ -59,11 +75,11 @@ function createTorsoTextures(): { map: THREE.CanvasTexture; bumpMap: THREE.Canva
   bumpCanvas.height = height;
   const bCtx = bumpCanvas.getContext('2d')!;
 
-  // Clean ceramic white-silver base shading gradient vertically (subtle sculpted cool lower half)
+  // Neutral sculpted shading gradient vertically so material color tint preserves exact palette hue
   const baseGrad = dCtx.createLinearGradient(0, 0, 0, height);
-  baseGrad.addColorStop(0, '#f5f8fd');
-  baseGrad.addColorStop(0.52, '#ecf0f7');
-  baseGrad.addColorStop(1, '#cfd7e6');
+  baseGrad.addColorStop(0, '#ffffff');
+  baseGrad.addColorStop(0.52, '#f6f7fa');
+  baseGrad.addColorStop(1, '#dce0e8');
   dCtx.fillStyle = baseGrad;
   dCtx.fillRect(0, 0, width, height);
 
@@ -93,7 +109,7 @@ function createTorsoTextures(): { map: THREE.CanvasTexture; bumpMap: THREE.Canva
   };
 
   // Crisp recessed panel seam + deeper bump indentation
-  drawSeamPath(dCtx, '#98a3b8', 11);
+  drawSeamPath(dCtx, '#9da4b2', 11);
   drawSeamPath(bCtx, '#303030', 14);
 
   const map = new THREE.CanvasTexture(diffuseCanvas);
@@ -158,9 +174,28 @@ function createSmileGeometry(): THREE.ShapeGeometry {
 }
 
 export default function Robot3DAvatar({ onClick, className = '' }: Robot3DAvatarProps) {
+  const { theme } = useTheme();
   const mountRef = useRef<HTMLDivElement | null>(null);
   const pointerTargetRef = useRef({ x: 0, y: 0 });
   const isHoveredRef = useRef(false);
+  const themeRef = useRef(theme);
+  const materialsRef = useRef<{
+    body: THREE.MeshPhysicalMaterial;
+    accent: THREE.MeshPhysicalMaterial;
+    neck: THREE.MeshPhysicalMaterial;
+    torso: THREE.MeshPhysicalMaterial;
+  } | null>(null);
+
+  useEffect(() => {
+    themeRef.current = theme;
+    const mats = materialsRef.current;
+    if (!mats) return;
+    const palette = ROBOT_THEME_PALETTES[theme];
+    mats.body.color.setHex(palette.body);
+    mats.accent.color.setHex(palette.accent);
+    mats.neck.color.setHex(palette.neck);
+    mats.torso.color.setHex(palette.torsoTint);
+  }, [theme]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -219,8 +254,10 @@ export default function Robot3DAvatar({ onClick, className = '' }: Robot3DAvatar
     scene.add(rimLight);
 
     // --- MATERIALS ---
+    const initialPalette = ROBOT_THEME_PALETTES[themeRef.current];
+
     const ceramicWhiteMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf4f7fc,
+      color: initialPalette.body,
       roughness: 0.28,
       metalness: 0.04,
       clearcoat: 0.72,
@@ -229,7 +266,7 @@ export default function Robot3DAvatar({ onClick, className = '' }: Robot3DAvatar
     });
 
     const accentSilverMat = new THREE.MeshPhysicalMaterial({
-      color: 0xd0dae8,
+      color: initialPalette.accent,
       roughness: 0.35,
       metalness: 0.12,
       clearcoat: 0.45,
@@ -238,7 +275,7 @@ export default function Robot3DAvatar({ onClick, className = '' }: Robot3DAvatar
     });
 
     const neckMat = new THREE.MeshPhysicalMaterial({
-      color: 0xb6c1d2,
+      color: initialPalette.neck,
       roughness: 0.38,
       metalness: 0.18,
       clearcoat: 0.35,
@@ -268,13 +305,20 @@ export default function Robot3DAvatar({ onClick, className = '' }: Robot3DAvatar
       map: torsoTex.map,
       bumpMap: torsoTex.bumpMap,
       bumpScale: 0.018,
-      color: 0xffffff,
+      color: initialPalette.torsoTint,
       roughness: 0.27,
       metalness: 0.04,
       clearcoat: 0.72,
       clearcoatRoughness: 0.16,
       envMapIntensity: 0.58,
     });
+
+    materialsRef.current = {
+      body: ceramicWhiteMat,
+      accent: accentSilverMat,
+      neck: neckMat,
+      torso: torsoMat,
+    };
 
     const glowTex = createCyanGlowTexture();
     const glowSpriteMat = new THREE.SpriteMaterial({
@@ -530,6 +574,7 @@ export default function Robot3DAvatar({ onClick, className = '' }: Robot3DAvatar
       glowTex.dispose();
       envTarget.dispose();
 
+      materialsRef.current = null;
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

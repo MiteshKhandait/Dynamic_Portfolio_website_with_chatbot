@@ -599,7 +599,7 @@ export default function Robot3DAvatar({ onClick, className = '' }: Robot3DAvatar
           onClick?.();
         }
       }}
-      aria-label="Open Mitesh's AI Assistant"
+      aria-label="Open Ruby-chan AI Assistant"
       className={`cursor-pointer select-none ${className}`}
     />
   );

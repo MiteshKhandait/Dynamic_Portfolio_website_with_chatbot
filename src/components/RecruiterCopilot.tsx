@@ -64,7 +64,7 @@ interface Message {
 const INITIAL_MESSAGE: Message = {
   id: 'init-1',
   sender: 'assistant',
-  text: `Hello! I am **Mitesh's AI Recruiter Copilot**.\n\nI can answer questions regarding his **Agentic LLM & Tool-Calling system**, the **319K Udyam Deduplication pipeline** at MITRA (State Data Authority), his **Customer Churn ML model**, or his **academic background & availability**.\n\nFeel free to tap any topic below or ask your own question!`,
+  text: `Hello! I am **Ruby-chan**, Mitesh's AI Recruiter Copilot.\n\nI can answer questions regarding his **Agentic LLM & Tool-Calling system**, the **319K Udyam Deduplication pipeline** at MITRA (State Data Authority), his **Customer Churn ML model**, or his **academic background & availability**.\n\nFeel free to tap any topic below or ask your own question!`,
   timestamp: 'Just now',
   actions: [
     { label: 'Explore Featured Projects', url: '#projects', type: 'internal' },
@@ -366,7 +366,7 @@ export default function RecruiterCopilot() {
               transition={{ delay: 0.6, type: 'spring', damping: 20 }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              aria-label="Ask Mitesh's AI Assistant"
+              aria-label="Ask Ruby-chan"
               className="group mb-0.5 mr-3 px-3.5 py-1.5 rounded-2xl bg-white/95 dark:bg-[#18120e]/95 text-stone-800 dark:text-stone-100 border border-stone-200 dark:border-stone-700 shadow-xl backdrop-blur-md cursor-pointer flex items-center gap-2 relative before:content-[''] before:absolute before:-bottom-1.5 before:right-8 before:w-3 before:h-3 before:bg-white dark:before:bg-[#18120e] before:rotate-45 before:border-r before:border-b before:border-stone-200 dark:before:border-stone-700"
             >
               <span className="relative flex h-2 w-2">
@@ -374,7 +374,7 @@ export default function RecruiterCopilot() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
               </span>
               <span className="text-xs font-bold tracking-tight text-stone-900 dark:text-stone-100 group-hover:text-[#bf6a4b] transition-colors">
-                Hi! I&apos;m Mitesh&apos;s AI
+                Hi! I&apos;m Ruby-chan
               </span>
               <span className="flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-mono font-semibold">
                 <Volume2 className="w-2.5 h-2.5" />
@@ -435,7 +435,7 @@ export default function RecruiterCopilot() {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-bold text-stone-900 dark:text-stone-100 tracking-tight">
-                      Mitesh&apos;s AI Assistant
+                      Ruby-chan
                     </span>
                     <span className="flex items-center gap-1 text-[10px] font-mono font-medium text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 px-1.5 py-0.5 rounded-full border border-cyan-500/20">
                       <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse" />
@@ -519,7 +519,7 @@ export default function RecruiterCopilot() {
                           <div className="relative w-4 h-4 rounded-full overflow-hidden shrink-0 border border-cyan-500/40 bg-cyan-500/10 flex items-center justify-center p-[1px]">
                             <MiniRobotIcon className="w-full h-full" />
                           </div>
-                          <span className="font-medium text-stone-700 dark:text-stone-300">AI Assistant</span>
+                          <span className="font-medium text-stone-700 dark:text-stone-300">Ruby-chan</span>
                           <span>•</span>
                           <span>{msg.timestamp}</span>
                           {msg.model && (
